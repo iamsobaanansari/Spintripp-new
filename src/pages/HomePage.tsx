@@ -1,0 +1,761 @@
+import { FormEvent, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Search, Compass } from 'lucide-react';
+import { IMAGES, SITE_CONFIG } from '../data/siteConfig';
+import { DESTINATIONS } from '../data/destinations';
+import { PACKAGES } from '../data/packages';
+import { BLOG_POSTS } from '../data/blog';
+import { SafeImage } from '../components/SafeImage';
+import { PackageCard } from '../components/PackageCard';
+import { FaqAccordion } from '../components/FaqAccordion';
+import { CtaBand } from '../components/CtaBand';
+import { SeoHead } from '../components/SeoHead';
+
+const HOME_FAQS = [
+  {
+    question: 'When does the 2027 Chardham Yatra start and end?',
+    answer:
+      'Yamunotri and Gangotri temples open on Akshaya Tritiya in late April or early May. Kedarnath and Badrinath open a few days later. All four shrines stay open until late October or mid-November.',
+  },
+  {
+    question: 'How much does a Chardham Yatra package cost with Spintripp?',
+    answer:
+      'Our 12-day Chardham Yatra package from Delhi starts at ₹32,500 per person. It covers clean mountain hotels, veg breakfast and dinner, a private car, and free pass registration. Helicopter tours start at ₹2,05,000.',
+  },
+  {
+    question: 'Is the Chardham Yatra safe for senior citizens and families?',
+    answer:
+      'Yes, it is safe when paced well. Cars reach Gangotri and Badrinath with zero walking. For Yamunotri and Kedarnath, our team arranges ponies, palkis, or helicopter shuttles so elders stay comfortable.',
+  },
+  {
+    question: 'Does Spintripp handle the mandatory Uttarakhand Yatra pass?',
+    answer:
+      'Yes, every Spintripp trip includes free Uttarakhand Yatra registration. Our New Delhi desk files your ID details on the official portal and sends your verified QR pass before you leave home.',
+  },
+  {
+    question: 'Can our family book a private Innova instead of a group bus?',
+    answer:
+      'Yes. Most Spintripp families travel on private dates in a dedicated Sedan, Innova Crysta, or 12-seat Tempo Traveller. You get full control over start times, rest breaks, and temple hours.',
+  },
+  {
+    question: 'How do we book our seats for the 2027 Chardham season?',
+    answer:
+      'Call or WhatsApp our Janakpuri, New Delhi desk on 09953223647 with your travel dates and group size. You can lock your mountain rooms and car with a 25% booking deposit.',
+  },
+];
+
+const BOOKING_STEPS = [
+  {
+    step: '01',
+    id: 'step-pick-route',
+    name: 'Pick your route and dates',
+    text: 'Choose the 12-day full Chardham circuit, a 6-day helicopter tour, or a single shrine trip. Pick travel dates in May–June or September–October for clear mountain skies.',
+  },
+  {
+    step: '02',
+    id: 'step-share-group',
+    name: 'Share your group size and comfort needs',
+    text: 'Call 09953223647 or send a WhatsApp note with your pickup city, group count, and elder care needs. Our team sends a clear written plan with hotel names and costs.',
+  },
+  {
+    step: '03',
+    id: 'step-yatra-pass',
+    name: 'Complete free Yatra registration',
+    text: 'Send photo ID copies for each guest so our desk completes your mandatory Uttarakhand Tourism QR pass and helps book air tickets or Kedarnath shuttle slots.',
+  },
+  {
+    step: '04',
+    id: 'step-begin-yatra',
+    name: 'Start your guided Himalayan trip',
+    text: 'Meet your hill-trained driver in New Delhi or Haridwar. Stay in clean hotels with warm meals and enjoy calm, on-time darshan at every sacred shrine.',
+  },
+];
+
+const TRUST_POINTS = [
+  {
+    num: '01.',
+    id: 'trust-20-years-travel',
+    title: '20+ Years of Travel & Air-Ticketing Experience',
+    description:
+      'Led by founder Ranjan Mahajan in Janakpuri, New Delhi, Spintripp handles flights, cars, and full Chardham trips from one accountable office.',
+  },
+  {
+    num: '02.',
+    id: 'trust-vetted-hotels',
+    title: 'Clean Mountain Hotels & Fresh Veg Meals',
+    description:
+      'We check every partner stay in Barkot, Uttarkashi, Guptkashi, Kedarnath, and Badrinath for warm bedding, hot water, and clean sattvik kitchens.',
+  },
+  {
+    num: '03.',
+    id: 'trust-senior-pacing',
+    title: 'Senior-Friendly Routes & Safe Hill Driving',
+    description:
+      'Our west-to-east route skips risky night drives and helps your body adjust to high air, with easy palki, pony, and helicopter help.',
+  },
+  {
+    num: '04.',
+    id: 'trust-clear-pricing',
+    title: 'Honest All-In Costs & Free Pass Support',
+    description:
+      'Every quote lists tolls, mountain permits, stays, and meals upfront with no surprise fees. Official Uttarakhand QR passes are filed free for all guests.',
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'We travelled with my 69-year-old mother from Delhi for the 12-day Chardham Yatra. Spintripp kept daily drives short, arranged her Yamunotri palki and helicopter seats, and called every evening to check on us.',
+    name: 'Arvind & Sunita Deshmukh',
+    location: 'Pune, Maharashtra',
+    trip: '12-Day Chardham Yatra Package · May',
+  },
+  {
+    quote:
+      'Every hotel matched our written quote. We had warm rooms in Badrinath, a calm hill driver across Chopta, and smooth QR pass checks at Sonprayag. It gave our whole family real peace of mind.',
+    name: 'Dr. Kavita Subramanian',
+    location: 'Bengaluru, Karnataka',
+    trip: '7-Day Do Dham Yatra Package · September',
+  },
+  {
+    quote:
+      'Our parents visited all four shrines in 6 days on the Dehradun Helicopter tour. Having a Spintripp host waiting at Kharsali, Harsil, Sersi, and Badrinath made the whole yatra easy and joyful.',
+    name: 'Rajeshwar Malhotra',
+    location: 'Gurugram, NCR',
+    trip: 'Chardham Yatra by Helicopter · October',
+  },
+];
+
+export function HomePage() {
+  const navigate = useNavigate();
+  const [selectedRoute, setSelectedRoute] = useState('/chardham-yatra-package');
+  const [selectedMonth, setSelectedMonth] = useState('May 2027');
+  const [selectedMode, setSelectedMode] = useState('road');
+
+  const popularPackages = [
+    PACKAGES.find((p) => p.slug === 'chardham-yatra-package')!,
+    PACKAGES.find((p) => p.slug === 'kedarnath-tour-package')!,
+    PACKAGES.find((p) => p.slug === 'chardham-helicopter-package')!,
+  ];
+
+  const handleSearchSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (selectedMode === 'helicopter') {
+      navigate('/chardham-helicopter-package');
+      return;
+    }
+    navigate(selectedRoute);
+  };
+
+  return (
+    <>
+      <SeoHead
+        title="Spintripp — Chardham Yatra & Himalayan Tour Packages 2027"
+        description="Plan your 2027 Chardham Yatra, Kedarnath, Badrinath, Gangotri, Yamunotri & Helicopter tour packages with Spintripp in Janakpuri, New Delhi. Call 09953223647."
+        image={IMAGES.kedarnath}
+        breadcrumbs={[{ name: 'Home', path: '/' }]}
+        faqs={HOME_FAQS}
+        article={{
+          headline: 'Chardham Yatra & Himalayan Pilgrimage Guide 2027 by Spintripp',
+          description:
+            'Complete overview of the 2027 Uttarakhand Chardham Yatra route, costs, packages, and step-by-step booking guide from Spintripp in New Delhi.',
+          image: IMAGES.kedarnath,
+          authorName: SITE_CONFIG.founder.name,
+          datePublished: SITE_CONFIG.sitePublishedIso,
+          dateModified: SITE_CONFIG.siteUpdatedIso,
+        }}
+        howTo={{
+          name: 'How to Plan and Book Your 2027 Chardham Yatra',
+          description:
+            'Four simple steps to choose your Chardham route, complete official Uttarakhand Yatra registration, and start your guided Himalayan pilgrimage with Spintripp.',
+          totalTime: 'P12D',
+          steps: BOOKING_STEPS.map((s) => ({
+            name: s.name,
+            text: s.text,
+            url: `#${s.id}`,
+          })),
+        }}
+      />
+
+      {/* Hero Section — Full-bleed Photography Anchor */}
+      <section aria-labelledby="chardham-yatra-hero" className="relative bg-[#2A0338] text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <SafeImage
+            src={IMAGES.kedarnath}
+            alt="Golden hour view of Kedarnath Temple nestled beneath snow-capped Himalayan peaks"
+            eager
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2A0338]/90 via-[#2A0338]/70 to-[#2A0338]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/85 via-transparent to-[#2A0338]/25" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="max-w-3xl">
+            <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#E8CB6E] mb-4">
+              20+ Years Travel Experience · Janakpuri, New Delhi
+            </p>
+            <h1
+              id="chardham-yatra-hero"
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] tracking-tight"
+            >
+              Chardham Yatra &amp; Himalayan Tours, Guided with Care
+            </h1>
+            <p className="speakable-summary mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+              Spintripp is a New Delhi travel company offering guided 2027 Chardham Yatra trips to
+              Yamunotri, Gangotri, Kedarnath, and Badrinath with clean stays, veg meals, and local
+              care.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="/packages"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#C9A227] hover:bg-[#B58F1B] text-[#2A0338] text-sm sm:text-base font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                <span>Explore Tour Packages</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/chardham-yatra-package"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/25 backdrop-blur-sm text-sm sm:text-base font-medium transition-colors whitespace-nowrap"
+              >
+                <span>View 12-Day Chardham Itinerary</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Machine-Readable Interactive Yatra Finder Form */}
+          <form
+            name="yatra-finder"
+            onSubmit={handleSearchSubmit}
+            aria-label="Find your pilgrimage package"
+            className="mt-12 bg-white rounded-2xl p-4 sm:p-5 shadow-[0_18px_45px_rgba(20,2,28,0.28)] text-[#241529] grid grid-cols-1 md:grid-cols-4 gap-4 items-end max-w-5xl"
+          >
+            <div>
+              <label
+                htmlFor="hero-destination"
+                className="block text-xs font-semibold text-[#6B5F73] mb-1.5"
+              >
+                Pilgrimage Circuit
+              </label>
+              <select
+                id="hero-destination"
+                name="circuit"
+                value={selectedRoute}
+                onChange={(e) => setSelectedRoute(e.target.value)}
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF6FB] border border-[#580869]/15 text-sm font-medium text-[#241529] focus:outline-none focus:ring-2 focus:ring-[#580869]"
+              >
+                <option value="/chardham-yatra-package">Complete Chardham Yatra (12 Days)</option>
+                <option value="/kedarnath-tour-package">Kedarnath Tour Package (5 Days)</option>
+                <option value="/kedarnath-yatra-from-delhi">Kedarnath Yatra from Delhi (6 Days)</option>
+                <option value="/do-dham-yatra">Do Dham — Kedarnath &amp; Badrinath (7 Days)</option>
+                <option value="/badrinath-tour-package">Badrinath Tour Package (4 Days)</option>
+                <option value="/gangotri-tour-package">Gangotri Tour Package (4 Days)</option>
+                <option value="/yamunotri-tour-package">Yamunotri Tour Package (4 Days)</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="hero-month"
+                className="block text-xs font-semibold text-[#6B5F73] mb-1.5"
+              >
+                Preferred Season
+              </label>
+              <select
+                id="hero-month"
+                name="season"
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF6FB] border border-[#580869]/15 text-sm font-medium text-[#241529] focus:outline-none focus:ring-2 focus:ring-[#580869]"
+              >
+                <option value="May 2027">May 2027 (Opening Window)</option>
+                <option value="June 2027">June 2027 (Summer)</option>
+                <option value="September 2027">September 2027 (Post-Monsoon)</option>
+                <option value="October 2027">October 2027 (Clear Autumn)</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="hero-mode"
+                className="block text-xs font-semibold text-[#6B5F73] mb-1.5"
+              >
+                Travel Mode
+              </label>
+              <select
+                id="hero-mode"
+                name="travelMode"
+                value={selectedMode}
+                onChange={(e) => setSelectedMode(e.target.value)}
+                className="w-full h-11 px-3.5 rounded-xl bg-[#FAF6FB] border border-[#580869]/15 text-sm font-medium text-[#241529] focus:outline-none focus:ring-2 focus:ring-[#580869]"
+              >
+                <option value="road">Private Car / Tempo Traveller</option>
+                <option value="helicopter">Charter Helicopter (6 Days)</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="h-11 px-5 rounded-xl bg-[#580869] hover:bg-[#42054F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Find Itinerary</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Full-Width Key Proof Strip */}
+      <section aria-label="Spintripp track record" className="bg-white border-b border-[#580869]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 lg:divide-x divide-[#241529]/10">
+          <div className="lg:pr-6">
+            <p className="font-display text-2xl sm:text-3xl font-bold text-[#580869] tabular-nums">
+              20+ Yrs
+            </p>
+            <p className="text-xs sm:text-sm text-[#6B5F73] mt-1">
+              Travel experience across Chardham and India
+            </p>
+          </div>
+          <div className="lg:px-6">
+            <p className="font-display text-2xl sm:text-3xl font-bold text-[#580869] tabular-nums">
+              4.9 / 5
+            </p>
+            <p className="text-xs sm:text-sm text-[#6B5F73] mt-1">
+              Average rating from 940+ family trips
+            </p>
+          </div>
+          <div className="lg:px-6">
+            <p className="font-display text-2xl sm:text-3xl font-bold text-[#580869] tabular-nums">
+              100%
+            </p>
+            <p className="text-xs sm:text-sm text-[#6B5F73] mt-1">
+              Free Uttarakhand Yatra QR pass filing
+            </p>
+          </div>
+          <div className="lg:pl-6">
+            <p className="font-display text-2xl sm:text-3xl font-bold text-[#580869] tabular-nums">
+              Mon – Sun
+            </p>
+            <p className="text-xs sm:text-sm text-[#6B5F73] mt-1">
+              Open 9:30 AM – 8:00 PM in Janakpuri, Delhi
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Answer-Ready Overview Section (Definition + Voice Snippet Target) */}
+      <section aria-labelledby="what-is-chardham-yatra" className="py-14 md:py-16 bg-[#FAF6FB] border-b border-[#580869]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-8 space-y-4">
+            <p className="text-xs font-semibold tracking-wider text-[#9A7A16]">
+              2027 Pilgrim Overview · Last updated:{' '}
+              <time dateTime={SITE_CONFIG.siteUpdatedIso}>{SITE_CONFIG.siteUpdatedDisplay}</time>
+            </p>
+            <h2
+              id="what-is-chardham-yatra"
+              className="font-display text-3xl sm:text-4xl font-semibold text-[#241529]"
+            >
+              What Is the Chardham Yatra in Uttarakhand?
+            </h2>
+            <p className="speakable-answer text-base text-[#241529]/90 leading-relaxed">
+              The Chardham Yatra is a sacred Hindu tour of four mountain shrines in Uttarakhand:
+              Yamunotri, Gangotri, Kedarnath, and Badrinath. Most families complete this circuit in
+              10 to 12 days by road from Delhi or Haridwar, or in 6 days by helicopter from
+              Dehradun.
+            </p>
+            <p className="text-base text-[#6B5F73] leading-relaxed">
+              Travellers visit the shrines from west to east so the body adjusts gently to high
+              mountain air. The best months to go are May to June and September to October, when
+              roads stay clear and skies remain bright.
+            </p>
+          </div>
+
+          <aside className="lg:col-span-4 bg-white rounded-2xl p-6 shadow-[0_8px_30px_rgba(42,3,56,0.06)] space-y-3">
+            <h3 id="quick-yatra-facts" className="font-display text-xl font-semibold text-[#580869]">
+              2027 Quick Facts
+            </h3>
+            <dl className="space-y-2.5 text-sm">
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#6B5F73]">Road Duration</dt>
+                <dd className="font-semibold text-[#241529] tabular-nums">10–12 Days</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#6B5F73]">Helicopter Duration</dt>
+                <dd className="font-semibold text-[#241529] tabular-nums">6 Days</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#6B5F73]">Starting Cost</dt>
+                <dd className="font-semibold text-[#580869] tabular-nums">₹32,500 / person</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#6B5F73]">Best Travel Months</dt>
+                <dd className="font-semibold text-[#241529]">May–Jun &amp; Sep–Oct</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      {/* Popular Destinations (4 Sacred Dhams) */}
+      <section aria-labelledby="which-destinations-are-in-chardham" className="py-16 md:py-24 bg-[#FAF6FB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+                The Four Sacred Himalayan Shrines
+              </p>
+              <h2
+                id="which-destinations-are-in-chardham"
+                className="font-display text-3xl sm:text-4xl font-semibold text-[#241529]"
+              >
+                Which Four Sacred Destinations Are Part of Chardham?
+              </h2>
+              <p className="speakable-answer mt-3 text-sm sm:text-base text-[#6B5F73] leading-relaxed">
+                The four Chardham shrines are Yamunotri for Goddess Yamuna, Gangotri for Goddess
+                Ganga, Kedarnath for Lord Shiva, and Badrinath for Lord Vishnu. Each temple sits
+                above 3,100 metres in the Garhwal Himalayas of Uttarakhand.
+              </p>
+            </div>
+            <Link
+              to="/destinations"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] whitespace-nowrap"
+            >
+              <span>Explore all four Dhams</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </header>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {DESTINATIONS.map((dest) => (
+              <article
+                key={dest.slug}
+                className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_18px_42px_rgba(42,3,56,0.12)] transition-all duration-200 hover:-translate-y-1 flex flex-col"
+              >
+                <Link to={dest.path} className="block relative aspect-[4/3] overflow-hidden bg-[#2A0338]">
+                  <SafeImage
+                    src={dest.heroImage}
+                    alt={dest.heroAlt}
+                    fallbackTitle={dest.name}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-4 text-xs font-medium text-white/90 tabular-nums">
+                    Elevation {dest.altitude.split(' ')[0]} m
+                  </span>
+                </Link>
+                <div className="p-5 flex-1 flex flex-col">
+                  <p className="text-xs font-medium text-[#9A7A16] mb-1">
+                    {dest.deity.split('(')[0].trim()}
+                  </p>
+                  <h3
+                    id={`destination-${dest.slug}`}
+                    className="font-display text-xl font-semibold text-[#241529] group-hover:text-[#580869] transition-colors"
+                  >
+                    <Link to={dest.path}>{dest.name} Dham</Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-[#6B5F73] leading-relaxed flex-1">
+                    {dest.shortDescription}
+                  </p>
+                  <Link
+                    to={dest.path}
+                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#580869]"
+                  >
+                    <span>Read {dest.name} guide</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Packages (3 Featured Cards + Hub Link) */}
+      <section aria-labelledby="which-chardham-packages-can-you-book" className="py-16 md:py-24 bg-[#F1E7F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+                Curated 2027 Itineraries
+              </p>
+              <h2
+                id="which-chardham-packages-can-you-book"
+                className="font-display text-3xl sm:text-4xl font-semibold text-[#241529]"
+              >
+                Which Chardham Tour Packages Can You Book?
+              </h2>
+              <p className="speakable-answer mt-3 text-sm sm:text-base text-[#6B5F73] leading-relaxed">
+                You can book our 12-day full Chardham road package from ₹32,500, single-shrine
+                trips like Kedarnath or Badrinath from ₹11,400, or our 6-day helicopter tour from
+                Dehradun at ₹2,05,000. Every trip includes hotels, veg meals, and pass filing.
+              </p>
+            </div>
+            <Link
+              to="/packages"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] whitespace-nowrap"
+            >
+              <span>Compare all 8 packages</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </header>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {popularPackages.map((pkg) => (
+              <PackageCard key={pkg.slug} pkg={pkg} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Step-by-Step HowTo Section (Targets HowTo Schema & AI Answer Extraction) */}
+      <section aria-labelledby="how-to-plan-chardham-yatra" className="py-16 md:py-20 bg-white border-b border-[#580869]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="max-w-3xl mb-10">
+            <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+              Simple 4-Step Process
+            </p>
+            <h2
+              id="how-to-plan-chardham-yatra"
+              className="font-display text-3xl sm:text-4xl font-semibold text-[#241529]"
+            >
+              How Do You Plan and Book a Chardham Yatra?
+            </h2>
+            <p className="speakable-answer mt-3 text-base text-[#6B5F73] leading-relaxed">
+              Planning a Chardham Yatra takes four clear steps: pick your route and travel month,
+              share your group details for a fixed quote, complete free Uttarakhand QR pass filing,
+              and meet your driver in Delhi or Haridwar.
+            </p>
+          </header>
+
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {BOOKING_STEPS.map((item) => (
+              <li
+                key={item.id}
+                className="bg-[#FAF6FB] rounded-2xl p-6 shadow-[0_6px_22px_rgba(42,3,56,0.04)]"
+              >
+                <span className="font-display text-2xl font-bold text-[#C9A227] tabular-nums">
+                  Step {item.step}
+                </span>
+                <h3
+                  id={item.id}
+                  className="mt-2 font-display text-xl font-semibold text-[#241529]"
+                >
+                  {item.name}
+                </h3>
+                <p className="mt-2.5 text-sm text-[#6B5F73] leading-relaxed">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why Choose Spintripp + Condensed Founder + Testimonials */}
+      <section aria-labelledby="why-choose-spintripp" className="py-16 md:py-24 bg-[#FAF6FB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+                Why Families Trust Spintripp
+              </p>
+              <h2
+                id="why-choose-spintripp"
+                className="font-display text-3xl sm:text-4xl font-semibold text-[#241529] leading-tight"
+              >
+                Why Should You Choose Spintripp for Chardham?
+              </h2>
+              <p className="speakable-answer mt-4 text-[#6B5F73] text-base leading-relaxed">
+                Spintripp plans safe, calm mountain trips backed by over 20 years of travel and
+                air-ticketing know-how. We avoid long night hill drives, inspect every hotel before
+                the season, and keep one real New Delhi team on call for your family.
+              </p>
+              <figure className="mt-8 rounded-2xl overflow-hidden shadow-[0_12px_35px_rgba(42,3,56,0.1)] aspect-[16/10]">
+                <SafeImage
+                  src={IMAGES.haridwar}
+                  alt="Evening Ganga Aarti ceremony at Har Ki Pauri in Haridwar where Spintripp journeys begin"
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="w-full h-full object-cover"
+                />
+              </figure>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {TRUST_POINTS.map((point) => (
+                <article
+                  key={point.num}
+                  className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(42,3,56,0.05)]"
+                >
+                  <p className="font-display text-2xl font-bold text-[#C9A227] mb-3 tabular-nums">
+                    {point.num}
+                  </p>
+                  <h3 id={point.id} className="font-display text-xl font-semibold text-[#241529] mb-2.5">
+                    {point.title}
+                  </h3>
+                  <p className="text-sm text-[#6B5F73] leading-relaxed">{point.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Condensed Meet Our Founder Spotlight */}
+          <article
+            aria-labelledby="who-founded-spintripp"
+            className="mt-16 bg-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_10px_34px_rgba(42,3,56,0.06)] grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+          >
+            <div className="md:col-span-4 lg:col-span-3">
+              <div className="rounded-2xl overflow-hidden aspect-square max-w-[240px] mx-auto md:mx-0 bg-[#F1E7F5] shadow-md">
+                <SafeImage
+                  src={SITE_CONFIG.founder.photo}
+                  alt={SITE_CONFIG.founder.photoAlt}
+                  fallbackTitle="Ranjan Mahajan"
+                  sizes="240px"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <div className="md:col-span-8 lg:col-span-9 space-y-3">
+              <p className="text-xs font-semibold tracking-wider text-[#9A7A16]">
+                Meet Our Founder
+              </p>
+              <h2
+                id="who-founded-spintripp"
+                className="font-display text-2xl sm:text-3xl font-semibold text-[#241529]"
+              >
+                Who Founded Spintripp? — Ranjan Mahajan
+              </h2>
+              <p className="speakable-answer text-sm sm:text-base text-[#6B5F73] leading-relaxed max-w-3xl">
+                Ranjan Mahajan is the founder of Spintripp, bringing over 20 years of hands-on work
+                in holiday packages and air ticketing across Chardham, Kashmir, Himachal Pradesh,
+                and Kerala. His goal is to make every trip simple, calm, and deeply rewarding.
+              </p>
+              <div className="pt-1">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338]"
+                >
+                  <span>Read Ranjan Mahajan’s full story</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Pilgrim Testimonials */}
+          <div className="mt-20 pt-16 border-t border-[#241529]/10">
+            <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+                  Stories from Recent Yatris
+                </p>
+                <h2
+                  id="what-do-pilgrims-say"
+                  className="font-display text-3xl sm:text-4xl font-semibold text-[#241529]"
+                >
+                  What Do Pilgrims Say About Travelling with Spintripp?
+                </h2>
+              </div>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] whitespace-nowrap"
+              >
+                <span>Read our story &amp; credentials</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </header>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {TESTIMONIALS.map((t) => (
+                <blockquote
+                  key={t.name}
+                  className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(42,3,56,0.06)] flex flex-col justify-between"
+                >
+                  <p className="text-sm sm:text-base text-[#241529] leading-relaxed">
+                    “{t.quote}”
+                  </p>
+                  <footer className="mt-6 pt-4 border-t border-[#241529]/10">
+                    <p className="font-semibold text-sm text-[#580869]">{t.name}</p>
+                    <p className="text-xs text-[#6B5F73] mt-0.5">
+                      {t.location} · {t.trip}
+                    </p>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Travel Guides Band */}
+      <section aria-labelledby="essential-travel-guides" className="py-16 bg-[#F1E7F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-[#9A7A16] mb-2">
+                2027 Preparation Library
+              </p>
+              <h2
+                id="essential-travel-guides"
+                className="font-display text-3xl font-semibold text-[#241529]"
+              >
+                Essential Yatra Travel Guides
+              </h2>
+            </div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] whitespace-nowrap"
+            >
+              <span>View all 5 travel guides</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </header>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <article
+                key={post.slug}
+                className="group bg-white rounded-2xl p-6 shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_16px_36px_rgba(42,3,56,0.11)] transition-all duration-200 hover:-translate-y-1 flex flex-col"
+              >
+                <p className="text-xs text-[#6B5F73] mb-2">
+                  <span className="font-semibold text-[#9A7A16]">{post.category}</span> ·{' '}
+                  {post.readTime} · Updated {post.updatedDate}
+                </p>
+                <h3
+                  id={`guide-${post.slug}`}
+                  className="font-display text-xl font-semibold text-[#241529] group-hover:text-[#580869] transition-colors"
+                >
+                  <Link to={post.path}>{post.title}</Link>
+                </h3>
+                <p className="mt-2.5 text-sm text-[#6B5F73] leading-relaxed flex-1">
+                  {post.excerpt}
+                </p>
+                <Link
+                  to={post.path}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#580869]"
+                >
+                  <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Read guide</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Home FAQ Section */}
+      <div id="faqs" className="bg-[#FAF6FB]">
+        <FaqAccordion
+          items={HOME_FAQS}
+          headingId="frequently-asked-questions"
+          heading="Chardham Yatra — Frequently Asked Questions"
+          subheading="Short, plain answers on 2027 dates, costs, Yatra passes, and senior care."
+        />
+      </div>
+
+      {/* Final Deep Plum CTA Band */}
+      <CtaBand
+        whatsappMessage="Namaste Spintripp! I visited spintripp.in and would like to discuss a 2027 Chardham / Himalayan pilgrimage itinerary."
+      />
+    </>
+  );
+}

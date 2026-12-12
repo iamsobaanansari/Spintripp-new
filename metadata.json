@@ -1,0 +1,6 @@
+{
+  "name": "SpinTripp — Chardham Yatra & Himalayan Pilgrimage Tours",
+  "description": "Curated Chardham Yatra, Kedarnath, Badrinath, Gangotri, Yamunotri, and Helicopter pilgrimage tour packages from Delhi and Haridwar with SpinTripp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1163 @@
+import { IMAGES } from './siteConfig';
+import type { TourPackage } from './packages';
+
+export const PAN_INDIA_PACKAGES: TourPackage[] = [
+  {
+    slug: 'romantic-goa-getaway',
+    path: '/romantic-goa-getaway',
+    title: 'Romantic Goa Getaway',
+    primaryKeyword: 'Romantic Goa Getaway Package',
+    seoTitle: 'Romantic Goa Getaway (3N/4D) — North & South Goa Tour | SpinTripp',
+    metaDescription:
+      'Book our 3N/4D Romantic Goa Getaway starting at ₹37,999 with beach resort stay, North & South Goa sightseeing, water sports, and Mandovi sunset cruise.',
+    category: 'pan-india',
+    duration: '3N/4D',
+    durationDays: 4,
+    pickup: 'Goa (Airport / Railway Station)',
+    travelMode: 'Private AC Cab & Beach Resort',
+    startingPrice: '₹37,999',
+    numericPrice: 37999,
+    shortHighlight:
+      'Relaxed coastal escape covering Baga, Calangute, Fort Aguada water sports, Old Goa UNESCO churches, Colva Beach, and a Mandovi River sunset cruise.',
+    heroImage: IMAGES.goa,
+    heroAlt: 'Palm-fringed Goa beach at golden sunset during the SpinTripp Romantic Goa Getaway',
+    overviewParagraphs: [
+      'The SpinTripp Romantic Goa Getaway is a 3-night, 4-day coastal holiday starting at ₹37,999, curated for couples and leisure travellers seeking sunlit beaches, heritage architecture, and effortless private transfers across Goa.',
+      'Your stay pairs a handpicked beach resort with private air-conditioned sightseeing across both vibrant North Goa and tranquil South Goa. From an exhilarating water sports session at Calangute and Baga to a golden-hour sunset cruise on the Mandovi River, every experience is pre-arranged with zero hidden local markups.',
+      'Our New Delhi travel desk can also bundle return air tickets from Delhi, Mumbai, Bengaluru, or Hyderabad alongside honeymoon room decor and candlelight beachfront dinners on request.',
+    ],
+    quickFacts: {
+      duration: '3N/4D (4 Days / 3 Nights)',
+      pickup: 'Goa (GOI / GOX / Madgaon)',
+      mode: 'Private AC Sedan / SUV',
+      startingPrice: '₹37,999',
+      bestSeason: 'October – March',
+      groupStyle: 'Couples & Private Leisure',
+      mealPlan: 'Daily Resort Breakfast',
+      assistance: '24/7 Local Goa Concierge',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Goa & Evening at Leisure on the Beach',
+        route: 'Goa Airport / Station → Beach Resort',
+        distance: '35–45 km (1 hr)',
+        meals: 'Welcome Drink',
+        stay: 'Goa Beach Resort',
+        description:
+          'Arrive at Goa Airport or Railway Station where our chauffeur welcomes you for a comfortable private transfer to your beach resort. Check in, unwind by the pool, and spend a serene evening strolling barefoot along the beach at sunset.',
+        highlights: ['Private airport/station pickup', 'Beach resort check-in', 'Sunset beach walk'],
+      },
+      {
+        day: 2,
+        title: 'North Goa Sightseeing & Water Sports Session',
+        route: 'Resort → Baga → Calangute → Fort Aguada → Resort',
+        distance: '65 km local loop',
+        meals: 'Breakfast',
+        stay: 'Goa Beach Resort',
+        description:
+          'After breakfast, set out for a full day of North Goa sightseeing covering Baga Beach, Calangute Beach, and the 17th-century Portuguese Fort Aguada overlooking the Arabian Sea. Enjoy a thrilling water sports session featuring jet-skiing, parasailing, and a banana boat ride.',
+        highlights: ['Baga & Calangute Beaches', 'Fort Aguada sea views', 'Jet-ski, parasailing & banana boat'],
+      },
+      {
+        day: 3,
+        title: 'South Goa Heritage & Mandovi River Sunset Cruise',
+        route: 'Resort → Old Goa → Colva Beach → Panjim → Resort',
+        distance: '95 km local loop',
+        meals: 'Breakfast',
+        stay: 'Goa Beach Resort',
+        description:
+          'Explore the tranquil charm of South Goa after breakfast. Visit the wide white sands of Colva Beach followed by the UNESCO World Heritage Basilica of Bom Jesus and Se Cathedral in Old Goa. Cap off the evening aboard a scenic sunset cruise along the Mandovi River with live music.',
+        highlights: ['Colva Beach', 'Basilica of Bom Jesus & Se Cathedral', 'Mandovi River sunset cruise'],
+      },
+      {
+        day: 4,
+        title: 'Leisure Morning at the Resort & Departure Transfer',
+        route: 'Beach Resort → Goa Airport / Railway Station',
+        distance: '35–45 km (1 hr)',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'Savour a relaxed breakfast and a quiet leisure morning at your resort or pick up Goan cashews and souvenirs nearby. Check out on schedule for your private transfer to Goa Airport or Railway Station for your onward journey home.',
+        highlights: ['Relaxed resort breakfast', 'Leisure morning', 'Private departure transfer'],
+      },
+    ],
+    inclusions: [
+      '3 nights stay in a verified 4-star beach resort in Goa with daily buffet breakfast',
+      'Private AC vehicle for airport/station transfers and full-day North & South Goa sightseeing',
+      'Water sports combo session (jet-ski, parasailing, and banana boat ride)',
+      'Mandovi River evening sunset cruise tickets with live cultural entertainment',
+      'All parking fees, state permits, tolls, and driver allowances',
+      'Dedicated SpinTripp trip coordinator support throughout your stay',
+    ],
+    exclusions: [
+      'Airfare or train tickets to/from Goa (available on request via SpinTripp air ticketing)',
+      'Lunches, dinners, and candlelight dining upgrades unless added',
+      'Personal expenses, beach shack orders, laundry, and tips',
+      'Optional scuba diving, Dudhsagar excursion, or extra water sports beyond the combo',
+    ],
+    hotelTiers: [
+      {
+        category: 'Deluxe Beach Resort',
+        pricePerPerson: '₹37,999',
+        numericPrice: 37999,
+        stayStyle: 'Boutique 4-Star Pool Resort',
+        properties: 'Selected boutique resorts near Calangute / Candolim / Baga with pool access',
+        idealFor: 'Couples looking for warm coastal hospitality and beach proximity',
+      },
+      {
+        category: 'Luxury Coastal Resort',
+        pricePerPerson: '₹52,999',
+        numericPrice: 52999,
+        stayStyle: '5-Star Beachfront Resort',
+        properties: 'Premium 5-star beachfront properties in Candolim or South Goa',
+        idealFor: 'Honeymooners seeking private cabanas, spa access, and beachfront rooms',
+      },
+    ],
+    departureDates: [
+      { month: 'Oct – Nov', dates: 'Daily private departures', availability: 'Available' },
+      { month: 'Dec – Jan', dates: 'Peak season departures (early booking advised)', availability: 'Limited rooms' },
+      { month: 'Feb – Apr', dates: 'Daily private departures', availability: 'Available' },
+    ],
+    gallery: [
+      { src: IMAGES.goa, alt: 'Golden sunset over palm-lined Goa shoreline', caption: 'Golden sunsets along the Arabian Sea', location: 'Goa Coastline' },
+      { src: IMAGES.kerala, alt: 'Tropical coastal palms and waterfront leisure', caption: 'Palm-fringed coastal charm', location: 'South Goa' },
+      { src: IMAGES.jaipur, alt: 'Heritage architecture in warm morning sun', caption: 'Rich coastal & heritage discoveries', location: 'Old Goa' },
+    ],
+    faqs: [
+      {
+        question: 'Does the Romantic Goa Getaway include water sports and the Mandovi sunset cruise?',
+        answer:
+          'Yes. The package includes a North Goa water sports combo (jet-ski, parasailing, and banana boat) as well as tickets for an evening sunset cruise on the Mandovi River.',
+      },
+      {
+        question: 'Can SpinTripp book our flights to Goa along with this 3N/4D package?',
+        answer:
+          'Yes. SpinTripp handles air ticketing from New Delhi and major Indian cities so your flights, airport transfers, and Goa resort stay are managed under one booking.',
+      },
+      {
+        question: 'Which airport in Goa is covered for pickup and drop?',
+        answer:
+          'We provide private transfers from both Dabolim Airport (GOI) and Manohar International Airport at Mopa (GOX), as well as Madgaon and Thivim railway stations.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/kerala-family-fun', '/kashmir-paradise-tour', '/jaipur-weekend-trip'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'kashmir-paradise-tour',
+    path: '/kashmir-paradise-tour',
+    title: 'Kashmir Paradise',
+    primaryKeyword: 'Kashmir Paradise Tour Package',
+    seoTitle: 'Kashmir Paradise Tour Package (5N/6D) — Srinagar, Gulmarg & Pahalgam | SpinTripp',
+    metaDescription:
+      'Explore Srinagar, Dal Lake houseboats, Mughal Gardens, Gulmarg Gondola, and Pahalgam valleys with our 5N/6D Kashmir Paradise tour starting at ₹64,999.',
+    category: 'pan-india',
+    duration: '5N/6D',
+    durationDays: 6,
+    pickup: 'Srinagar Airport (SXR)',
+    travelMode: 'Private SUV & Dal Lake Houseboat',
+    startingPrice: '₹64,999',
+    numericPrice: 64999,
+    shortHighlight:
+      'Iconic Kashmir circuit featuring a Dal Lake houseboat and Shikara ride, Mughal Gardens, Gulmarg Gondola snow views, and Pahalgam’s Betaab and Aru Valleys.',
+    heroImage: IMAGES.kashmir,
+    heroAlt: 'Traditional wooden Shikara gliding across Dal Lake with houseboats and snow-capped Kashmir peaks',
+    overviewParagraphs: [
+      'The SpinTripp Kashmir Paradise package is a 5-night, 6-day Himalayan holiday starting at ₹64,999, thoughtfully paced across Srinagar, Gulmarg, and Pahalgam so you soak in the valley’s gardens, lakes, alpine meadows, and snow peaks.',
+      'Your journey opens with an unforgettable overnight stay aboard a hand-carved cedar houseboat on Dal Lake paired with an evening Shikara glide. Over the following days, explore the royal Mughal Gardens, ascend the Gulmarg Gondola cable car for panoramic Himalayan views, and discover Betaab Valley and Aru Valley in Pahalgam.',
+      'Every transfer uses verified local Kashmir vehicles with heated hotel stays, breakfast and dinner, and direct coordination from our New Delhi team.',
+    ],
+    quickFacts: {
+      duration: '5N/6D (6 Days / 5 Nights)',
+      pickup: 'Srinagar Airport (SXR)',
+      mode: 'Private Innova / SUV',
+      startingPrice: '₹64,999',
+      bestSeason: 'March – Oct & Dec – Feb (Snow)',
+      groupStyle: 'Couples & Families',
+      mealPlan: 'Breakfast & Dinner (MAP)',
+      assistance: 'Local Srinagar Ground Desk',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Srinagar — Dal Lake Houseboat & Evening Shikara Ride',
+        route: 'Srinagar Airport → Dal Lake Houseboat',
+        distance: '15 km (35 mins)',
+        altitude: '1,585 m',
+        meals: 'Dinner',
+        stay: 'Deluxe Dal Lake Houseboat',
+        description:
+          'Arrive at Srinagar Airport and transfer directly to your traditional Kashmiri houseboat moored on Dal Lake. After refreshing with warm Kahwa tea, glide past floating gardens and lotus reflections on a peaceful evening Shikara ride.',
+        highlights: ['Dal Lake houseboat check-in', 'Evening Shikara ride', 'Sunset mountain reflections'],
+      },
+      {
+        day: 2,
+        title: 'Srinagar Local Sightseeing — Mughal Gardens',
+        route: 'Srinagar Local Sightseeing',
+        distance: '35 km local loop',
+        altitude: '1,585 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Srinagar Hotel',
+        description:
+          'After breakfast, tour Srinagar’s timeless terraced Mughal Gardens—Shalimar Bagh, Nishat Bagh, and Chashme Shahi—set between the Zabarwan foothills and Dal Lake. Enjoy relaxed time along Boulevard Road before checking into your Srinagar hotel.',
+        highlights: ['Shalimar Bagh', 'Nishat Bagh', 'Chashme Shahi natural spring'],
+      },
+      {
+        day: 3,
+        title: 'Srinagar to Gulmarg — Gondola Cable-Car Ride',
+        route: 'Srinagar → Gulmarg (→ Srinagar optional)',
+        distance: '52 km (1.5–2 hrs)',
+        altitude: '2,650 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Gulmarg / Srinagar',
+        description:
+          'Drive through pine-lined mountain roads to the meadow of flowers, Gulmarg. Ride the famous Gulmarg Gondola cable car up toward Kongdoori and Apharwat for sweeping views of snow-capped Himalayan peaks, with time for meadow walks or seasonal snow play.',
+        highlights: ['Scenic pine forest drive', 'Gulmarg Gondola cable-car ride', 'Snow-capped peak panoramas'],
+      },
+      {
+        day: 4,
+        title: 'Srinagar to Pahalgam — Betaab Valley & Aru Valley',
+        route: 'Srinagar / Gulmarg → Pahalgam',
+        distance: '92 km (2.5–3 hrs)',
+        altitude: '2,130 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Pahalgam Hotel',
+        description:
+          'Travel past Pampore saffron fields and apple orchards along the Lidder River to Pahalgam. Explore the cinema-famous meadows of Betaab Valley and the pristine alpine hamlet of Aru Valley before an overnight stay by the river.',
+        highlights: ['Lidder River valley drive', 'Betaab Valley', 'Aru Valley meadows'],
+      },
+      {
+        day: 5,
+        title: 'Pahalgam to Srinagar — Local Markets & Leisure',
+        route: 'Pahalgam → Srinagar',
+        distance: '92 km (2.5–3 hrs)',
+        altitude: '1,585 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Srinagar Hotel',
+        description:
+          'Enjoy a leisurely mountain breakfast before returning to Srinagar. Spend the afternoon browsing local artisan markets for authentic Pashmina shawls, walnut woodcraft, Kashmiri saffron, and dry fruits.',
+        highlights: ['Relaxed valley return', 'Lal Chowk & Polo View markets', 'Authentic Kashmiri crafts & saffron'],
+      },
+      {
+        day: 6,
+        title: 'Departure Transfer from Srinagar',
+        route: 'Srinagar Hotel → Srinagar Airport (SXR)',
+        distance: '15 km (35 mins)',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'After breakfast, complete checkout and take your private transfer to Srinagar Airport in plenty of time for airport security procedures and your onward flight.',
+        highlights: ['Final morning in Srinagar', 'Punctual private airport drop'],
+      },
+    ],
+    inclusions: [
+      '1 night in a deluxe Dal Lake houseboat and 4 nights in verified hotels in Srinagar, Gulmarg/Pahalgam',
+      'Daily breakfast and dinner (MAP meal plan)',
+      'Private AC vehicle for Srinagar airport transfers and intercity Kashmir travel',
+      'Complimentary 1-hour evening Shikara ride on Dal Lake',
+      'Gulmarg Gondola Phase 1 cable-car ticket assistance and Pahalgam local valley union cab coordination',
+      'All tolls, parking charges, and local driver allowances',
+    ],
+    exclusions: [
+      'Flight tickets to and from Srinagar Airport (available via SpinTripp air ticketing)',
+      'Gulmarg Gondola Phase 2 tickets, pony rides, snow sledging, or ski instructors',
+      'Monument entry fees to Mughal Gardens and lunches',
+      'Personal expenses, winter room heater charges where applicable, and tips',
+    ],
+    hotelTiers: [
+      {
+        category: 'Deluxe Valley Stay',
+        pricePerPerson: '₹64,999',
+        numericPrice: 64999,
+        stayStyle: 'Deluxe Houseboat + 3/4-Star Hotels',
+        properties: 'Handpicked Dal Lake cedar houseboat and scenic 3/4-star hotels in Srinagar & Pahalgam',
+        idealFor: 'Families and couples seeking comfortable heated stays and authentic hospitality',
+      },
+      {
+        category: 'Luxury Kashmir Retreat',
+        pricePerPerson: '₹86,999',
+        numericPrice: 86999,
+        stayStyle: 'Super-Deluxe Houseboat + 5-Star Resorts',
+        properties: 'Premium luxury houseboat on Dal/Nigeen Lake plus boutique luxury resorts in Gulmarg & Pahalgam',
+        idealFor: 'Honeymooners and luxury travellers wanting elevated mountain resorts',
+      },
+    ],
+    departureDates: [
+      { month: 'Mar – Jun', dates: 'Tulip & spring-summer daily departures', availability: 'Available' },
+      { month: 'Jul – Oct', dates: 'Autumn Chinar & valley departures', availability: 'Available' },
+      { month: 'Dec – Feb', dates: 'Winter snow & Gulmarg departures', availability: 'Fast filling' },
+    ],
+    gallery: [
+      { src: IMAGES.kashmir, alt: 'Shikara boat on Dal Lake with snow mountains in Srinagar', caption: 'Golden hour Shikara ride on Dal Lake', location: 'Srinagar' },
+      { src: IMAGES.manali, alt: 'Snow-capped Himalayan peaks above pine forests', caption: 'High-altitude snow vistas around Gulmarg', location: 'Gulmarg' },
+      { src: IMAGES.gangotri, alt: 'Clear mountain river valley framed by conifers', caption: 'Pristine Lidder & Betaab Valley trails', location: 'Pahalgam' },
+    ],
+    faqs: [
+      {
+        question: 'Is a Dal Lake houseboat stay and Shikara ride included in Kashmir Paradise?',
+        answer:
+          'Yes. Day 1 features an overnight stay in a verified Dal Lake houseboat along with an evening Shikara ride across the calm waters.',
+      },
+      {
+        question: 'Why are separate local union vehicles needed inside Pahalgam for Betaab and Aru Valley?',
+        answer:
+          'Local Pahalgam transport union rules require dedicated local taxis for Betaab Valley, Aru Valley, and Chandanwari. Our ground team arranges these seamlessly so you never wait.',
+      },
+      {
+        question: 'When is the best time to book the Gulmarg Gondola ride?',
+        answer:
+          'Gulmarg Gondola tickets sell out quickly online during spring, summer, and winter snow months. We recommend booking your Kashmir tour 3–4 weeks ahead so our desk can secure your Gondola slot.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/manali-trekking-adventure', '/kerala-family-fun', '/romantic-goa-getaway'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'golden-triangle-tour',
+    path: '/golden-triangle-tour',
+    title: 'Golden Triangle Tour',
+    primaryKeyword: 'Golden Triangle Tour Package',
+    seoTitle: 'Golden Triangle Tour Package (4N/5D) — Delhi, Agra & Jaipur | SpinTripp',
+    metaDescription:
+      'Discover India’s iconic Delhi, Agra, and Jaipur heritage circuit in 4N/5D starting at ₹24,999. Covers Red Fort, Taj Mahal, Fatehpur Sikri, Amber Fort & Hawa Mahal.',
+    category: 'pan-india',
+    duration: '4N/5D',
+    durationDays: 5,
+    pickup: 'New Delhi',
+    travelMode: 'Private AC Sedan / Innova Crysta',
+    startingPrice: '₹24,999',
+    numericPrice: 24999,
+    shortHighlight:
+      'India’s classic cultural circuit linking Old & New Delhi monuments, the Taj Mahal and Agra Fort, Fatehpur Sikri, and the royal pink palaces of Jaipur.',
+    heroImage: IMAGES.goldenTriangle,
+    heroAlt: 'Humayun Tomb red sandstone Mughal architecture reflected in water pool on the SpinTripp Golden Triangle Tour',
+    overviewParagraphs: [
+      'The SpinTripp Golden Triangle Tour is a 4-night, 5-day guided cultural journey starting at ₹24,999 from New Delhi, uniting Delhi, Agra, and Jaipur in one seamless private road circuit.',
+      'Begin with Delhi’s Mughal masterpieces—Red Fort, Jama Masjid, and Humayun’s Tomb—before travelling down the Yamuna Expressway to witness the Taj Mahal and Agra Fort. Continue to the royal Pink City of Jaipur via the red sandstone ghost city of Fatehpur Sikri, exploring Amber Fort, Hawa Mahal, City Palace, and Jantar Mantar.',
+      'Operated directly from our Janakpuri, New Delhi office, this tour includes clean central hotels, daily breakfast, an experienced English/Hindi-speaking chauffeur, and optional licensed heritage guides at every UNESCO monument.',
+    ],
+    quickFacts: {
+      duration: '4N/5D (5 Days / 4 Nights)',
+      pickup: 'New Delhi (Airport / Hotel / Station)',
+      mode: 'Private AC Sedan / Innova',
+      startingPrice: '₹24,999',
+      bestSeason: 'October – March (All Year)',
+      groupStyle: 'Families, Couples & Small Groups',
+      mealPlan: 'Daily Hotel Breakfast',
+      assistance: '24/7 New Delhi Operations Desk',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Delhi — Red Fort, Jama Masjid & Humayun’s Tomb',
+        route: 'New Delhi Arrival & Heritage Sightseeing',
+        distance: '45 km city loop',
+        meals: 'Evening Tea / Leisure',
+        stay: 'New Delhi Hotel',
+        description:
+          'Arrive in Delhi and check into your hotel. Embark on a classic Delhi heritage tour visiting the historic Red Fort, the grand courtyards of Jama Masjid in Old Delhi, and the symmetrical Mughal gardens of UNESCO-listed Humayun’s Tomb. Overnight stay in Delhi.',
+        highlights: ['Red Fort', 'Jama Masjid', 'Humayun’s Tomb'],
+      },
+      {
+        day: 2,
+        title: 'Delhi to Agra — Taj Mahal & Agra Fort',
+        route: 'New Delhi → Agra (Yamuna Expressway)',
+        distance: '230 km (3.5–4 hrs)',
+        meals: 'Breakfast',
+        stay: 'Agra Hotel',
+        description:
+          'After breakfast, drive smoothly along the Yamuna Expressway to Agra. Check in and visit the magnificent white-marble Taj Mahal followed by the formidable red-sandstone bastions and royal pavilions of Agra Fort overlooking the Yamuna River. Overnight in Agra.',
+        highlights: ['Yamuna Expressway drive', 'Taj Mahal visit', 'Agra Fort'],
+      },
+      {
+        day: 3,
+        title: 'Agra to Jaipur via Fatehpur Sikri',
+        route: 'Agra → Fatehpur Sikri → Jaipur',
+        distance: '240 km (4.5–5 hrs)',
+        meals: 'Breakfast',
+        stay: 'Jaipur Hotel',
+        description:
+          'Depart Agra after breakfast toward Rajasthan’s capital, Jaipur. Pause en route at Emperor Akbar’s red-sandstone citadel of Fatehpur Sikri to admire Buland Darwaza and Panch Mahal before continuing to Jaipur for check-in and an evening at leisure.',
+        highlights: ['Fatehpur Sikri UNESCO complex', 'Buland Darwaza', 'Arrival in the Pink City'],
+      },
+      {
+        day: 4,
+        title: 'Jaipur Sightseeing — Amber Fort, Hawa Mahal, City Palace & Jantar Mantar',
+        route: 'Jaipur Royal Heritage Loop',
+        distance: '55 km city loop',
+        meals: 'Breakfast',
+        stay: 'Jaipur Hotel',
+        description:
+          'Enjoy a full day discovering Jaipur’s Rajput grandeur. Ascend to hilltop Amber Fort to see Sheesh Mahal, photograph the iconic honeycombed facade of Hawa Mahal, tour the royal City Palace museum, and marvel at the stone astronomical instruments of Jantar Mantar.',
+        highlights: ['Amber Fort & Sheesh Mahal', 'Hawa Mahal', 'City Palace & Jantar Mantar'],
+      },
+      {
+        day: 5,
+        title: 'Jaipur to Delhi Drop / Departure',
+        route: 'Jaipur → New Delhi (Airport / Station)',
+        distance: '270 km (4.5–5 hrs)',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'After a relaxed breakfast in Jaipur, drive back to New Delhi via the express highway with comfort stops along the way. Arrive in Delhi for drop-off at Indira Gandhi International Airport, railway station, or your preferred city address.',
+        highlights: ['Morning in Jaipur', 'Smooth highway transfer to Delhi', 'Airport / station drop'],
+      },
+    ],
+    inclusions: [
+      '4 nights accommodation across verified 3/4-star hotels in Delhi (1N), Agra (1N), and Jaipur (2N)',
+      'Daily buffet breakfast at all hotels',
+      'Private air-conditioned Sedan / Innova Crysta for the entire 5-day Golden Triangle circuit',
+      'All expressway tolls, state border taxes, parking fees, and driver allowances',
+      '24/7 trip coordination from our Janakpuri, New Delhi office',
+    ],
+    exclusions: [
+      'Monument entrance tickets (Taj Mahal, Agra Fort, Fatehpur Sikri, Amber Fort, etc.)',
+      'Licensed local tour guides (can be added on request)',
+      'Lunches, dinners, camera fees, and personal shopping',
+      'Flights or rail tickets to/from New Delhi',
+    ],
+    hotelTiers: [
+      {
+        category: 'Standard Comfort',
+        pricePerPerson: '₹24,999',
+        numericPrice: 24999,
+        stayStyle: 'Verified 3/4-Star City Hotels',
+        properties: 'Well-located modern hotels in New Delhi, Tajganj Agra, and central Jaipur',
+        idealFor: 'Families and travellers seeking value and clean central comfort',
+      },
+      {
+        category: 'Royal Heritage Upgrade',
+        pricePerPerson: '₹38,500',
+        numericPrice: 38500,
+        stayStyle: '5-Star & Heritage Haveli Stays',
+        properties: 'Upscale 5-star properties in Delhi & Agra plus a heritage haveli stay in Jaipur',
+        idealFor: 'Travellers seeking elevated dining, courtyard pools, and royal Rajasthani ambiance',
+      },
+    ],
+    departureDates: [
+      { month: 'Oct – Mar', dates: 'Daily private departures from New Delhi', availability: 'Available' },
+      { month: 'Apr – Sep', dates: 'Daily private AC departures (early-morning sightseeing)', availability: 'Available' },
+    ],
+    gallery: [
+      { src: IMAGES.goldenTriangle, alt: 'Humayun Tomb Mughal gardens in New Delhi', caption: 'Mughal grandeur in New Delhi', location: 'New Delhi' },
+      { src: IMAGES.agra, alt: 'Taj Mahal at sunrise reflected in garden pool', caption: 'Sunrise reflection at the Taj Mahal', location: 'Agra' },
+      { src: IMAGES.jaipur, alt: 'Hawa Mahal pink sandstone facade in Jaipur', caption: 'Iconic Hawa Mahal in the Pink City', location: 'Jaipur' },
+    ],
+    faqs: [
+      {
+        question: 'Which day is the Taj Mahal closed during the Golden Triangle Tour?',
+        answer:
+          'The Taj Mahal is closed every Friday. When you share your preferred Delhi arrival date, our desk sequences your Agra stay so your Taj Mahal visit never falls on a Friday.',
+      },
+      {
+        question: 'Can we customize pickup from Delhi Airport or end the tour in Jaipur?',
+        answer:
+          'Yes. Because every Golden Triangle booking is private, we can pick you up directly from IGI Airport (T1/T2/T3) and drop you back in Delhi or at Jaipur Airport if you prefer flying onward.',
+      },
+      {
+        question: 'Are guided tours available in English and Hindi?',
+        answer:
+          'Yes. Government-approved local heritage guides in English, Hindi, or regional languages can be pre-arranged for Delhi, Agra, Fatehpur Sikri, and Jaipur.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/jaipur-weekend-trip', '/agra-day-trip', '/kerala-family-fun'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'kerala-family-fun',
+    path: '/kerala-family-fun',
+    title: 'Kerala Family Fun',
+    primaryKeyword: 'Kerala Family Fun Tour Package',
+    seoTitle: 'Kerala Family Fun Tour Package (6N/7D) — Kochi, Munnar, Thekkady & Alleppey | SpinTripp',
+    metaDescription:
+      'Plan a 6N/7D Kerala Family Fun holiday from ₹38,999 covering Fort Kochi, Munnar tea estates, Eravikulam National Park, Thekkady Periyar sanctuary & Alleppey houseboat.',
+    category: 'pan-india',
+    duration: '6N/7D',
+    durationDays: 7,
+    pickup: 'Kochi (Airport / Ernakulam Station)',
+    travelMode: 'Private AC SUV & Alleppey Houseboat',
+    startingPrice: '₹38,999',
+    numericPrice: 38999,
+    shortHighlight:
+      'Complete God’s Own Country family circuit blending Fort Kochi’s harbour heritage, Munnar’s misty tea hills, Thekkady wildlife & spices, and an overnight Alleppey houseboat.',
+    heroImage: IMAGES.kerala,
+    heroAlt: 'Traditional wooden Kettuvallam houseboat cruising emerald Kerala backwaters in Alleppey',
+    overviewParagraphs: [
+      'The SpinTripp Kerala Family Fun tour is a 6-night, 7-day South India holiday starting at ₹38,999, crafted for multi-generational families who want lush hills, wildlife, spice gardens, and serene backwaters at a gentle pace.',
+      'Start by exploring coastal Fort Kochi and its historic Chinese fishing nets before ascending into the emerald tea plantations of Munnar. Continue through cardamom hills to Thekkady for Periyar Wildlife Sanctuary and a guided spice plantation walk, then drift through palm-fringed canals aboard your private overnight Alleppey houseboat.',
+      'All hotels, houseboat meals, and private chauffeur-driven transfers from Kochi are arranged end-to-end by SpinTripp with kid- and elder-friendly pacing.',
+    ],
+    quickFacts: {
+      duration: '6N/7D (7 Days / 6 Nights)',
+      pickup: 'Kochi (COK Airport / Ernakulam)',
+      mode: 'Private AC Innova / SUV',
+      startingPrice: '₹38,999',
+      bestSeason: 'September – March',
+      groupStyle: 'Families & Multi-Generation Groups',
+      mealPlan: 'Daily Breakfast + All Meals on Houseboat',
+      assistance: '24/7 Local Kerala Support',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Kochi — Fort Kochi & Chinese Fishing Nets',
+        route: 'Kochi Airport / Station → Fort Kochi → Hotel',
+        distance: '45 km (1.5 hrs)',
+        meals: 'Welcome Refreshment',
+        stay: 'Kochi Hotel',
+        description:
+          'Arrive in Kochi and transfer to your hotel. Head out in the afternoon to explore the historic lanes of Fort Kochi, watch sunset silhouettes behind the iconic cantilevered Chinese fishing nets, and stroll past colonial spice warehouses.',
+        highlights: ['Fort Kochi heritage quarter', 'Chinese fishing nets at sunset', 'Harbour promenade'],
+      },
+      {
+        day: 2,
+        title: 'Kochi to Munnar — Scenic Western Ghats Ascent',
+        route: 'Kochi → Cheeyappara Waterfalls → Munnar',
+        distance: '130 km (4 hrs)',
+        altitude: '1,600 m',
+        meals: 'Breakfast',
+        stay: 'Munnar Hill Resort',
+        description:
+          'After breakfast, drive up the mist-wrapped slopes of the Western Ghats to Munnar, stopping beside roadside waterfalls and emerald spice valleys. Check into your Munnar hill resort and enjoy cool mountain air at leisure.',
+        highlights: ['Western Ghats scenic drive', 'Waterfalls photo stops', 'Munnar hill resort stay'],
+      },
+      {
+        day: 3,
+        title: 'Munnar Sightseeing — Tea Plantations, Eravikulam & Tea Museum',
+        route: 'Munnar Local Sightseeing',
+        distance: '55 km hill loop',
+        altitude: '1,600–2,100 m',
+        meals: 'Breakfast',
+        stay: 'Munnar Hill Resort',
+        description:
+          'Spend a full day exploring Munnar’s rolling tea estates, visit Eravikulam National Park (home to the endangered Nilgiri Tahr), and learn the craft of orthodox tea making at the Tata Tea Museum. Return to your resort for a peaceful evening.',
+        highlights: ['Rolling tea plantations', 'Eravikulam National Park', 'Munnar Tea Museum'],
+      },
+      {
+        day: 4,
+        title: 'Munnar to Thekkady — Periyar Wildlife Sanctuary & Spice Walk',
+        route: 'Munnar → Thekkady',
+        distance: '90 km (3 hrs)',
+        altitude: '900 m',
+        meals: 'Breakfast',
+        stay: 'Thekkady Resort',
+        description:
+          'Drive through aromatic cardamom and pepper hills to Thekkady. Visit the renowned Periyar Wildlife Sanctuary—optional boating on Periyar Lake—followed by a guided spice plantation walk where families discover black pepper, cinnamon, nutmeg, and cardamom.',
+        highlights: ['Periyar Wildlife Sanctuary', 'Guided spice plantation walk', 'Cardamom hills'],
+      },
+      {
+        day: 5,
+        title: 'Thekkady to Alleppey — Overnight Backwater Houseboat Cruise',
+        route: 'Thekkady → Alleppey Backwaters',
+        distance: '140 km (4 hrs)',
+        meals: 'Breakfast, Lunch & Dinner (Onboard)',
+        stay: 'Private Alleppey Houseboat',
+        description:
+          'Descend to the serene canals of Alleppey and board your traditional wooden Kettuvallam houseboat around noon. Glide past emerald paddy fields, village churches, and coconut groves while your onboard chef serves freshly cooked Kerala meals.',
+        highlights: ['Private Kettuvallam houseboat', 'Scenic backwater cruise', 'Freshly prepared onboard Kerala cuisine'],
+      },
+      {
+        day: 6,
+        title: 'Alleppey to Kochi — Leisure & Shopping Day',
+        route: 'Alleppey → Kochi',
+        distance: '60 km (1.5–2 hrs)',
+        meals: 'Breakfast',
+        stay: 'Kochi Hotel',
+        description:
+          'Wake up to misty backwater views and enjoy breakfast aboard before disembarking at 9:00 AM. Drive back to Kochi for a relaxed afternoon of shopping for Kerala banana chips, spices, and Kasavu textiles along Marine Drive or Lulu Mall.',
+        highlights: ['Morning backwater breakfast', 'Return to Kochi', 'Souvenir & spice shopping'],
+      },
+      {
+        day: 7,
+        title: 'Departure Transfer from Kochi',
+        route: 'Kochi Hotel → Kochi Airport / Railway Station',
+        distance: '35 km (1 hr)',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'Enjoy your final morning breakfast at the hotel before our chauffeur drops you at Cochin International Airport or Ernakulam Railway Station for your journey home.',
+        highlights: ['Relaxed departure morning', 'Private airport/station drop'],
+      },
+    ],
+    inclusions: [
+      '6 nights stay: Kochi (2N), Munnar (2N), Thekkady (1N), and Private Alleppey Houseboat (1N)',
+      'Daily breakfast at hotels plus Lunch, Evening Tea, Dinner, and Breakfast onboard the Alleppey houseboat',
+      'Private AC vehicle throughout the 7-day circuit with an experienced Kerala driver',
+      'Guided spice plantation walk in Thekkady',
+      'All tolls, inter-district taxes, parking fees, and driver allowances',
+    ],
+    exclusions: [
+      'Flights or train tickets to/from Kochi (available on request via SpinTripp)',
+      'Entry tickets to Eravikulam National Park, Periyar Lake boating, Tea Museum, and Kathakali shows',
+      'Lunches and dinners at hotels (except onboard the houseboat where all meals are included)',
+      'Personal expenses, Ayurvedic massages, and tips',
+    ],
+    hotelTiers: [
+      {
+        category: 'Family Comfort',
+        pricePerPerson: '₹38,999',
+        numericPrice: 38999,
+        stayStyle: 'Verified 3/4-Star Resorts + Deluxe Houseboat',
+        properties: 'Handpicked family hill resorts in Munnar & Thekkady and deluxe private AC houseboat in Alleppey',
+        idealFor: 'Families with children and senior parents looking for comfort and value',
+      },
+      {
+        category: 'Premium Kerala Escape',
+        pricePerPerson: '₹54,999',
+        numericPrice: 54999,
+        stayStyle: '4/5-Star Plantation Resorts + Luxury Houseboat',
+        properties: 'Boutique tea-estate resorts with valley views and a luxury upper-deck Alleppey houseboat',
+        idealFor: 'Families celebrating anniversaries or seeking spacious premium suites',
+      },
+    ],
+    departureDates: [
+      { month: 'Sep – Nov', dates: 'Post-monsoon lush green daily departures', availability: 'Available' },
+      { month: 'Dec – Feb', dates: 'Peak winter holiday departures', availability: 'Fast filling' },
+      { month: 'Mar – May', dates: 'Summer hill-station family departures', availability: 'Available' },
+    ],
+    gallery: [
+      { src: IMAGES.kerala, alt: 'Kettuvallam houseboat cruising palm-lined Alleppey canals', caption: 'Overnight backwater cruise in Alleppey', location: 'Alleppey' },
+      { src: IMAGES.goa, alt: 'Golden coastal skies and tropical palms', caption: 'Tropical coastal evenings at Fort Kochi', location: 'Fort Kochi' },
+      { src: IMAGES.gangotri, alt: 'Lush green mountain valleys and fresh water streams', caption: 'Misty tea slopes & wildlife sanctuaries', location: 'Munnar & Thekkady' },
+    ],
+    faqs: [
+      {
+        question: 'Is the Alleppey houseboat private for our family?',
+        answer:
+          'Yes. SpinTripp books private Kettuvallam houseboats exclusively for your family with dedicated crew, onboard chef, air-conditioned bedrooms, and all meals included.',
+      },
+      {
+        question: 'Is Eravikulam National Park open all year?',
+        answer:
+          'Eravikulam National Park usually closes briefly in February–March for the Nilgiri Tahr calving season. During those weeks we substitute Kundala Lake, Top Station, and Mattupetty Dam seamlessly.',
+      },
+      {
+        question: 'Can this 6N/7D Kerala itinerary be customized for senior citizens?',
+        answer:
+          'Absolutely. Drive times are broken up cleanly (2–4 hours per leg) and we select ground-floor or lift-equipped resorts with gentle sightseeing paces.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/romantic-goa-getaway', '/kashmir-paradise-tour', '/golden-triangle-tour'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'manali-trekking-adventure',
+    path: '/manali-trekking-adventure',
+    title: 'Manali Trekking Adventure',
+    primaryKeyword: 'Manali Trekking Adventure Package',
+    seoTitle: 'Manali Trekking Adventure (4N/5D) — Solang Valley, Atal Tunnel & Trek | SpinTripp',
+    metaDescription:
+      'Book a 4N/5D Manali Trekking Adventure starting at ₹16,999 covering Hadimba Temple, Solang Valley paragliding, Rohtang Pass / Atal Tunnel–Sissu, and Himalayan trekking.',
+    category: 'pan-india',
+    duration: '4N/5D',
+    durationDays: 5,
+    pickup: 'Manali / Delhi Volvo Option',
+    travelMode: 'Private Mountain Cab & Certified Trek Guide',
+    startingPrice: '₹16,999',
+    numericPrice: 16999,
+    shortHighlight:
+      'High-energy Himachal mountain trip combining Hadimba Temple, Solang Valley paragliding, Rohtang Pass / Atal Tunnel–Sissu, and a guided Himalayan trek & rock climbing.',
+    heroImage: IMAGES.manali,
+    heroAlt: 'Trekkers walking an alpine meadow trail facing snow-capped Pir Panjal peaks near Manali and Solang Valley',
+    overviewParagraphs: [
+      'The SpinTripp Manali Trekking Adventure is a 4-night, 5-day Himalayan escape starting at ₹16,999, built for friends, young couples, and outdoor enthusiasts who want snow-lined passes alongside hands-on alpine adventure.',
+      'Begin with Manali’s cedar-shaded Hadimba Temple and lively Mall Road before heading into Solang Valley for paragliding and mountain activities. Cross through the engineering marvel of Atal Tunnel to Sissu (or Rohtang Pass when open), and dedicate Day 4 to a guided local Himalayan trail trek paired with an instructor-led rock-climbing session.',
+      'Includes cozy mountain stays, breakfast and dinner, local Manali transfers, and optional overnight AC Volvo coach or private cab connections from New Delhi.',
+    ],
+    quickFacts: {
+      duration: '4N/5D (5 Days / 4 Nights)',
+      pickup: 'Manali (Delhi Volvo / Cab optional)',
+      mode: 'Local Mountain Cab & Trek Guide',
+      startingPrice: '₹16,999',
+      bestSeason: 'March – June & Oct – Feb',
+      groupStyle: 'Friends, Youth & Active Families',
+      mealPlan: 'Daily Breakfast & Dinner',
+      assistance: 'Certified Local Adventure Guides',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Manali — Hadimba Temple & Mall Road',
+        route: 'Manali Arrival & Local Town Tour',
+        distance: '15 km local',
+        altitude: '2,050 m',
+        meals: 'Dinner',
+        stay: 'Manali Mountain Hotel',
+        description:
+          'Arrive in Manali, check into your mountain hotel, and freshen up. Visit the ancient cedar-wood Hadimba Devi Temple nestled in Dhungri forest, then enjoy a relaxed evening strolling Manali’s vibrant Mall Road cafes and handicraft shops.',
+        highlights: ['Hadimba Devi Temple', 'Cedar forest walk', 'Manali Mall Road evening'],
+      },
+      {
+        day: 2,
+        title: 'Manali to Solang Valley — Paragliding & Adventure Activities',
+        route: 'Manali → Solang Valley → Manali',
+        distance: '28 km round trip',
+        altitude: '2,560 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Manali Mountain Hotel',
+        description:
+          'After breakfast, drive to picturesque Solang Valley ringed by snow peaks. Take flight with tandem paragliding and enjoy adventure activities such as zorbing, ziplining, or seasonal skiing before returning to Manali for dinner.',
+        highlights: ['Solang Valley snow views', 'Tandem paragliding', 'Mountain adventure activities'],
+      },
+      {
+        day: 3,
+        title: 'Manali to Rohtang Pass / Atal Tunnel – Sissu',
+        route: 'Manali → Atal Tunnel → Sissu / Rohtang Pass → Manali',
+        distance: '85–105 km round trip',
+        altitude: '3,120–3,978 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Manali Mountain Hotel',
+        description:
+          'Set off early for a breathtaking high-altitude excursion through the 9 km Atal Tunnel into the stark Himalayan beauty of Sissu in Lahaul Valley—or ascend to Rohtang Pass (subject to seasonal permits and road opening). Enjoy glacier views, Sissu Waterfall, and crisp mountain air.',
+        highlights: ['Atal Tunnel highway transit', 'Sissu Valley & waterfall', 'Rohtang Pass snow vistas (seasonal)'],
+      },
+      {
+        day: 4,
+        title: 'Local Himalayan Trek & Rock-Climbing Session',
+        route: 'Manali → Jogini / Lama Dugh Foothill Trail → Manali',
+        distance: '6–8 km guided trek',
+        altitude: '2,400 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Manali Mountain Hotel',
+        description:
+          'Lace up your trekking shoes for a guided half-day Himalayan forest and ridge trek (such as the Jogini Falls or Old Manali pine trail), followed by a supervised outdoor rock-climbing and rappelling session with certified gear and instructors.',
+        highlights: ['Guided Himalayan pine & waterfall trek', 'Instructed rock-climbing session', 'Safety harness & gear included'],
+      },
+      {
+        day: 5,
+        title: 'Departure Transfer from Manali',
+        route: 'Manali Hotel → Volvo Stand / Bhuntar Airport',
+        distance: '5–50 km',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'Enjoy a hearty mountain breakfast, pack your gear, and take your departure transfer to Manali Bus Stand, Bhuntar Airport, or your onward private vehicle back to Delhi/Chandigarh.',
+        highlights: ['Mountain breakfast', 'Timely departure transfer'],
+      },
+    ],
+    inclusions: [
+      '4 nights stay in a verified Manali hotel or boutique mountain lodge',
+      'Daily breakfast and dinner (MAP plan)',
+      'Private local cab for Hadimba Temple, Solang Valley, and Atal Tunnel–Sissu sightseeing',
+      'Guided local Himalayan trek and supervised rock-climbing session with safety gear',
+      'Solang Valley tandem paragliding assistance and adventure desk coordination',
+      'All parking charges, green tax, and driver allowances',
+    ],
+    exclusions: [
+      'Delhi–Manali–Delhi AC Volvo tickets or private highway cab (available as add-on)',
+      'Rohtang Pass NGT permit fees if opting for Rohtang over Atal Tunnel–Sissu',
+      'Optional ATV rides, skiing gear rentals, or extra Solang Valley adventure rides',
+      'Lunches, personal gear, and travel insurance',
+    ],
+    hotelTiers: [
+      {
+        category: 'Adventure Stay',
+        pricePerPerson: '₹16,999',
+        numericPrice: 16999,
+        stayStyle: 'Cozy 3-Star Himalayan Hotel',
+        properties: 'Warm mountain-view hotels near Mall Road or Old Manali with hot water & café access',
+        idealFor: 'Friends, solo/couple trekkers, and budget-smart adventure seekers',
+      },
+      {
+        category: 'Boutique Pine Resort',
+        pricePerPerson: '₹24,500',
+        numericPrice: 24500,
+        stayStyle: '4-Star Wooden Chalet Resort',
+        properties: 'Apple-orchard and Beas River-view boutique resorts with balcony mountain views',
+        idealFor: 'Couples and families combining soft trekking with upscale resort comfort',
+      },
+    ],
+    departureDates: [
+      { month: 'Mar – Jun', dates: 'Weekly & daily private mountain departures', availability: 'Available' },
+      { month: 'Oct – Nov', dates: 'Crisp autumn trekking departures', availability: 'Available' },
+      { month: 'Dec – Feb', dates: 'Winter snow & Atal Tunnel departures', availability: 'Fast filling' },
+    ],
+    gallery: [
+      { src: IMAGES.manali, alt: 'Trekkers facing snow-capped peaks near Solang Valley in Manali', caption: 'Alpine trekking trails & Pir Panjal vistas', location: 'Solang & Manali' },
+      { src: IMAGES.kashmir, alt: 'Snow-capped Himalayan peaks under crisp morning light', caption: 'High-mountain views beyond Atal Tunnel', location: 'Sissu / Rohtang' },
+      { src: IMAGES.rishikesh, alt: 'Outdoor adventure in forested Himalayan foothills', caption: 'Certified outdoor adventure sessions', location: 'Kullu Valley' },
+    ],
+    faqs: [
+      {
+        question: 'Is prior trekking or rock-climbing experience needed for Manali Trekking Adventure?',
+        answer:
+          'No. Both the local Himalayan trek and the rock-climbing session are beginner-friendly and led by certified local outdoor instructors using full safety harnesses and ropes.',
+      },
+      {
+        question: 'Does this package visit Rohtang Pass or Atal Tunnel – Sissu?',
+        answer:
+          'Atal Tunnel to Sissu operates almost year-round, while Rohtang Pass opens roughly May to October subject to NGT permits and snow clearance. Our team runs the best open high-altitude route on your travel dates.',
+      },
+      {
+        question: 'Can SpinTripp arrange Delhi to Manali Volvo buses or a private cab?',
+        answer:
+          'Yes. We can add overnight AC semi-sleeper Volvo tickets from New Delhi or a private Innova/Tempo Traveller directly from your Janakpuri/Delhi pickup point.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/rishikesh-river-rafting', '/kashmir-paradise-tour', '/kedarnath-tour-package'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'rishikesh-river-rafting',
+    path: '/rishikesh-river-rafting',
+    title: 'Rishikesh River Rafting',
+    primaryKeyword: 'Rishikesh River Rafting Package',
+    seoTitle: 'Rishikesh River Rafting Package (2N/3D) — 16 km Rafting, Ganga Aarti & Yoga | SpinTripp',
+    metaDescription:
+      'Experience a thrilling 2N/3D Rishikesh River Rafting trip from ₹9,999 featuring Triveni Ghat Ganga Aarti, 16 km Ganges white-water rafting, yoga, and Laxman Jhula.',
+    category: 'pan-india',
+    duration: '2N/3D',
+    durationDays: 3,
+    pickup: 'Rishikesh / Haridwar / Delhi Option',
+    travelMode: 'Riverside Stay & Certified Rafting Crew',
+    startingPrice: '₹9,999',
+    numericPrice: 9999,
+    shortHighlight:
+      'Perfect Himalayan weekend blending sacred evening Ganga Aarti, an adrenaline-filled 16 km white-water rafting run on the Ganges, riverside yoga, and iconic suspension bridges.',
+    heroImage: IMAGES.rishikesh,
+    heroAlt: 'White-water river rafting on emerald Ganges rapids in Rishikesh framed by forested Himalayan hills',
+    overviewParagraphs: [
+      'The SpinTripp Rishikesh River Rafting package is a 2-night, 3-day weekend adventure starting at ₹9,999, balancing the high-energy thrill of Grade II–III Ganges rapids with Rishikesh’s serene spiritual heritage.',
+      'Arrive to witness the luminous evening Ganga Aarti at Triveni Ghat or Parmarth Niketan. On Day 2, take on the iconic 16 km Shivpuri-to-NIM Beach white-water rafting stretch with certified river guides, followed by a restorative evening yoga and meditation session. Conclude Day 3 exploring Laxman Jhula and Ram Jhula.',
+      'Ideal for weekend travellers from Delhi NCR, friends, and corporate small groups, with verified riverside camps or boutique Tapovan hotels and optional round-trip transport from New Delhi.',
+    ],
+    quickFacts: {
+      duration: '2N/3D (3 Days / 2 Nights)',
+      pickup: 'Rishikesh / Haridwar (Delhi cab optional)',
+      mode: 'Riverside Stay + Local Transfers',
+      startingPrice: '₹9,999',
+      bestSeason: 'Mid-Sept – June (Closed Monsoon)',
+      groupStyle: 'Weekend Travellers, Friends & Couples',
+      mealPlan: 'Breakfast & Dinner Included',
+      assistance: 'Certified Ganga Rafting Guides',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Rishikesh — Evening Ganga Aarti at Triveni Ghat / Parmarth Niketan',
+        route: 'Rishikesh Arrival → Riverside Stay → Ganga Aarti',
+        distance: 'Local transfers',
+        altitude: '372 m',
+        meals: 'Evening Tea & Dinner',
+        stay: 'Rishikesh Riverside Camp / Hotel',
+        description:
+          'Arrive in Rishikesh and check into your riverside luxury camp or Tapovan hotel. After tea and a stroll by the river, attend the soul-stirring evening Ganga Aarti at Triveni Ghat or Parmarth Niketan Ashram with glowing lamps and chants.',
+        highlights: ['Riverside camp/hotel check-in', 'Evening Ganga Aarti', 'Parmarth Niketan / Triveni Ghat'],
+      },
+      {
+        day: 2,
+        title: '16 km White-Water Ganges Rafting & Evening Yoga Session',
+        route: 'Shivpuri → NIM Beach (16 km Rafting) → Tapovan',
+        distance: '16 km river stretch',
+        altitude: '372 m',
+        meals: 'Breakfast & Dinner',
+        stay: 'Rishikesh Riverside Camp / Hotel',
+        description:
+          'After a light breakfast and safety briefing, launch onto the emerald Ganges for an exhilarating 16 km white-water rafting run tackling iconic rapids like Roller Coaster and Golf Course, plus safe body-surfing and cliff-jump stops. Unwind in the evening with a guided riverside yoga and meditation session.',
+        highlights: ['16 km Ganges white-water rafting', 'Certified safety gear & river guide', 'Evening yoga & meditation session'],
+      },
+      {
+        day: 3,
+        title: 'Visit Laxman Jhula & Ram Jhula — Departure Transfer',
+        route: 'Tapovan → Laxman Jhula → Ram Jhula → Departure',
+        distance: 'Local sightseeing',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'Enjoy a relaxed morning breakfast before exploring Rishikesh’s famous riverside cafes, temple ghats, and the iconic Laxman Jhula and Ram Jhula bridge zones. Check out on schedule for your onward departure transfer.',
+        highlights: ['Laxman Jhula & Ram Jhula visit', 'Riverside cafes & ghats', 'Departure transfer'],
+      },
+    ],
+    inclusions: [
+      '2 nights stay at a verified deluxe riverside resort/camp or Tapovan hotel in Rishikesh',
+      'Daily breakfast and dinner plus evening riverside tea/snacks',
+      '16 km white-water river rafting session on the Ganges with life jackets, helmets, paddles, and certified river guide',
+      'Guided evening yoga and meditation session',
+      'Rafting transfer from stay to starting point and local sightseeing coordination',
+    ],
+    exclusions: [
+      'Transport from New Delhi / Haridwar to Rishikesh (private cab can be added from Janakpuri/Delhi)',
+      'Optional bungee jumping, giant swing, or flying fox at Mohan Chatti',
+      'GoPro rafting video footage (available directly on-site) and lunches',
+      'Personal expenses and tips',
+    ],
+    hotelTiers: [
+      {
+        category: 'Deluxe Riverside Camp / Hotel',
+        pricePerPerson: '₹9,999',
+        numericPrice: 9999,
+        stayStyle: 'Swiss Tents with Attached Bath / Tapovan Hotel',
+        properties: 'Clean deluxe camps near Shivpuri or boutique hotels in Tapovan with attached bathrooms',
+        idealFor: 'Friends and weekend getaway groups seeking outdoor river energy',
+      },
+      {
+        category: 'Boutique Ganga Resort',
+        pricePerPerson: '₹15,499',
+        numericPrice: 15499,
+        stayStyle: '4-Star Wellness Resort',
+        properties: 'Upscale riverside wellness resorts with swimming pool, yoga shala, and balcony views',
+        idealFor: 'Couples and families pairing rafting with peaceful spa/resort comfort',
+      },
+    ],
+    departureDates: [
+      { month: 'Sep – Nov', dates: 'Every Friday & daily private departures', availability: 'Available' },
+      { month: 'Dec – Mar', dates: 'Every Friday & daily private departures', availability: 'Available' },
+      { month: 'Apr – Jun', dates: 'Peak summer rafting weekend departures', availability: 'Fast filling' },
+    ],
+    gallery: [
+      { src: IMAGES.rishikesh, alt: 'Rafters paddling through white-water rapids on the Ganges in Rishikesh', caption: '16 km white-water rafting on the Ganges', location: 'Shivpuri, Rishikesh' },
+      { src: IMAGES.haridwar, alt: 'Evening Ganga Aarti with glowing oil lamps along river ghats', caption: 'Sacred evening Ganga Aarti by the river', location: 'Triveni Ghat / Parmarth Niketan' },
+      { src: IMAGES.manali, alt: 'Forested Himalayan foothills under bright blue sky', caption: 'Morning yoga & Himalayan foothills', location: 'Tapovan, Rishikesh' },
+    ],
+    faqs: [
+      {
+        question: 'Can non-swimmers safely do the 16 km Rishikesh river rafting stretch?',
+        answer:
+          'Yes. Every participant wears a high-buoyancy certified life jacket and helmet, and a licensed river guide leads the raft with safety kayakers on busy rapids.',
+      },
+      {
+        question: 'When is river rafting in Rishikesh closed?',
+        answer:
+          'Ganges river rafting closes annually during the peak monsoon months (July to mid-September) for safety. The ideal rafting season runs from mid-September right through late June.',
+      },
+      {
+        question: 'How far is Rishikesh from New Delhi for a weekend trip?',
+        answer:
+          'Rishikesh is roughly 245 km (5–5.5 hours) from New Delhi via the Delhi–Meerut Expressway. SpinTripp can add a private AC sedan or Innova Crysta right from your doorstep.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/manali-trekking-adventure', '/jaipur-weekend-trip', '/kedarnath-tour-package'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'jaipur-weekend-trip',
+    path: '/jaipur-weekend-trip',
+    title: 'Jaipur Weekend Trip',
+    primaryKeyword: 'Jaipur Weekend Trip Package',
+    seoTitle: 'Jaipur Weekend Trip (1N/2D) — Hawa Mahal, City Palace & Amber Fort | SpinTripp',
+    metaDescription:
+      'Take a royal 1N/2D Jaipur Weekend Trip starting at ₹6,999 covering Hawa Mahal, City Palace, Jantar Mantar, Amber Fort, and vibrant Pink City bazaars.',
+    category: 'pan-india',
+    duration: '1N/2D',
+    durationDays: 2,
+    pickup: 'Jaipur / New Delhi Option',
+    travelMode: 'Private AC Cab & Heritage Sightseeing',
+    startingPrice: '₹6,999',
+    numericPrice: 6999,
+    shortHighlight:
+      'Crisp 2-day Pink City royal getaway covering Hawa Mahal, City Palace, Jantar Mantar, hilltop Amber Fort, and vibrant Johari & Bapu Bazaar shopping.',
+    heroImage: IMAGES.jaipur,
+    heroAlt: 'Ornate pink sandstone facade of Hawa Mahal glowing in golden Jaipur morning light',
+    overviewParagraphs: [
+      'The SpinTripp Jaipur Weekend Trip is a 1-night, 2-day royal Rajasthan getaway starting at ₹6,999, designed to fit seamlessly into a Saturday–Sunday break without wasting a single hour on logistics.',
+      'Day 1 introduces you to Jaipur’s walled-city landmarks—Hawa Mahal, the royal City Palace, and UNESCO-listed Jantar Mantar—before an overnight stay at a verified central hotel. On Day 2, head up to magnificent Amber Fort and wrap up with colourful bazaar shopping for block-print textiles, lac bangles, and blue pottery.',
+      'Available with local Jaipur pickup or direct doorstep round-trip AC cab transfers from New Delhi via the Delhi–Mumbai Expressway.',
+    ],
+    quickFacts: {
+      duration: '1N/2D (2 Days / 1 Night)',
+      pickup: 'Jaipur (or Delhi Weekend Cab)',
+      mode: 'Private AC Sedan / SUV',
+      startingPrice: '₹6,999',
+      bestSeason: 'October – March (All Year)',
+      groupStyle: 'Weekend Couples, Families & Friends',
+      mealPlan: 'Daily Hotel Breakfast',
+      assistance: '24/7 SpinTripp Support Desk',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrive Jaipur — Hawa Mahal, City Palace & Jantar Mantar',
+        route: 'Jaipur Arrival → Pink City Heritage Loop',
+        distance: '30 km city loop',
+        meals: 'Leisure Dinner (Optional Chokhi Dhani)',
+        stay: 'Jaipur Hotel',
+        description:
+          'Arrive in Jaipur and check into your hotel. Head into the historic Pink City to photograph the five-storey honeycombed Hawa Mahal, explore the royal courtyards and museums of City Palace, and visit the world’s largest stone sundial at Jantar Mantar. Overnight in Jaipur.',
+        highlights: ['Hawa Mahal (Palace of Winds)', 'City Palace & Mubarak Mahal', 'Jantar Mantar UNESCO Observatory'],
+      },
+      {
+        day: 2,
+        title: 'Amber Fort Visit, Local Bazaar Shopping & Departure',
+        route: 'Jaipur → Amber Fort → Johari / Bapu Bazaar → Departure',
+        distance: '40 km local loop',
+        meals: 'Breakfast',
+        stay: 'Tour Concludes',
+        description:
+          'After breakfast, drive past Jal Mahal to ascend hilltop Amber Fort and marvel at the glittering mirror-work of Sheesh Mahal. Spend the afternoon browsing Johari Bazaar and Bapu Bazaar for traditional Rajasthani textiles, mojris, and jewellery before your departure transfer.',
+        highlights: ['Amber Fort & Sheesh Mahal', 'Jal Mahal photo stop', 'Johari & Bapu Bazaar shopping'],
+      },
+    ],
+    inclusions: [
+      '1 night stay at a verified 3/4-star hotel in Jaipur with complimentary buffet breakfast',
+      'Private AC vehicle for all two days of Jaipur sightseeing and transfers',
+      'All parking fees, fuel, and local driver allowances',
+      'Flexible sightseeing pacing with optional Chokhi Dhani village dinner transfer on request',
+    ],
+    exclusions: [
+      'Monument entry fees (Amber Fort, City Palace, Jantar Mantar, Hawa Mahal)',
+      'Round-trip transport between Delhi and Jaipur (available as a clean add-on)',
+      'Lunches, dinners, elephant/jeep ride up Amber Fort, and personal shopping',
+    ],
+    hotelTiers: [
+      {
+        category: 'Smart City Stay',
+        pricePerPerson: '₹6,999',
+        numericPrice: 6999,
+        stayStyle: 'Verified 3-Star Central Hotel',
+        properties: 'Clean central Jaipur hotels with breakfast and quick access to the Pink City',
+        idealFor: 'Weekend travellers from Delhi NCR looking for a crisp, value-packed escape',
+      },
+      {
+        category: 'Heritage Haveli Stay',
+        pricePerPerson: '₹11,999',
+        numericPrice: 11999,
+        stayStyle: 'Boutique Heritage Haveli / 4-Star',
+        properties: 'Restored Rajput-style boutique havelis with courtyard dining and rooftop fort views',
+        idealFor: 'Couples and families wanting royal Rajasthani character on a short break',
+      },
+    ],
+    departureDates: [
+      { month: 'Oct – Mar', dates: 'Every weekend & daily private departures', availability: 'Available' },
+      { month: 'Apr – Sep', dates: 'Daily private AC departures', availability: 'Available' },
+    ],
+    gallery: [
+      { src: IMAGES.jaipur, alt: 'Hawa Mahal in Jaipur bathed in warm golden light', caption: 'Hawa Mahal in the heart of Jaipur', location: 'Pink City, Jaipur' },
+      { src: IMAGES.goldenTriangle, alt: 'Red sandstone Mughal and Rajput heritage architecture', caption: 'Timeless royal palaces & courtyards', location: 'City Palace & Amber' },
+      { src: IMAGES.agra, alt: 'Iconic North Indian marble heritage monument', caption: 'Easily combinable with Agra & Delhi', location: 'North India Circuit' },
+    ],
+    faqs: [
+      {
+        question: 'Can we start the Jaipur Weekend Trip from New Delhi on Saturday morning?',
+        answer:
+          'Yes! Via the Delhi–Mumbai Expressway, Jaipur is just 4 to 4.5 hours from Delhi. Depart at 6:00 AM Saturday, explore Jaipur comfortably, and return Sunday night.',
+      },
+      {
+        question: 'Is Chokhi Dhani included or optional on Day 1 evening?',
+        answer:
+          'Chokhi Dhani traditional Rajasthani cultural village dinner is available as an optional Day 1 evening add-on—just let our desk know when booking.',
+      },
+      {
+        question: 'Are monument tickets included in the ₹6,999 starting tariff?',
+        answer:
+          'Monument tickets are payable directly at the counters (or via Rajasthan’s composite tourist ticket) so Indian and international visitors pay exact government rates with zero markup.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/golden-triangle-tour', '/agra-day-trip', '/rishikesh-river-rafting'],
+    blogSlugs: [],
+  },
+  {
+    slug: 'agra-day-trip',
+    path: '/agra-day-trip',
+    title: 'Agra Day Trip',
+    primaryKeyword: 'Agra Day Trip from Delhi',
+    seoTitle: 'Agra Day Trip (1 Day) — Sunrise Taj Mahal & Agra Fort Tour | SpinTripp',
+    metaDescription:
+      'Book a seamless 1-Day Agra Day Trip from Delhi starting at ₹2,999 featuring sunrise Taj Mahal visit, Agra Fort, lunch stop, and same-day return via Yamuna Expressway.',
+    category: 'pan-india',
+    duration: '1 Day',
+    durationDays: 1,
+    pickup: 'New Delhi / NCR',
+    travelMode: 'Private AC Sedan / Innova (Same-Day Return)',
+    startingPrice: '₹2,999',
+    numericPrice: 2999,
+    shortHighlight:
+      'Effortless same-day expressway excursion from Delhi to behold the Taj Mahal at golden sunrise, explore majestic Agra Fort, enjoy a relaxed lunch, and return by evening.',
+    heroImage: IMAGES.agra,
+    heroAlt: 'White marble Taj Mahal glowing at golden sunrise with mirror reflection in the Mughal garden pool',
+    overviewParagraphs: [
+      'The SpinTripp Agra Day Trip is a 1-day same-day return excursion starting at ₹2,999, built for travellers in Delhi NCR who want to experience the Taj Mahal at magical sunrise light and return comfortably the same evening.',
+      'Depart early morning in a clean private air-conditioned car along the fast Yamuna Expressway, arriving at the Taj Mahal right as dawn tints the white marble rose-gold and crowds are smallest. Continue to UNESCO-listed Agra Fort, savour a relaxing local Mughlai or vegetarian lunch, and cruise back to Delhi before nightfall.',
+      'Ideal for business visitors, families on a short layover, and international guests seeking punctual, reliable transport directly from our New Delhi dispatch.',
+    ],
+    quickFacts: {
+      duration: '1 Day (Same-Day Return)',
+      pickup: 'New Delhi / Gurugram / Noida',
+      mode: 'Private AC Sedan / Innova Crysta',
+      startingPrice: '₹2,999',
+      bestSeason: 'All Year (Except Fridays)',
+      groupStyle: 'Private Same-Day Excursion',
+      mealPlan: 'Curated Agra Lunch Stop Included/Assisted',
+      assistance: 'New Delhi 24/7 Chauffeur Dispatch',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Sunrise Taj Mahal, Agra Fort, Lunch & Same-Day Return',
+        route: 'New Delhi → Yamuna Expressway → Agra → New Delhi',
+        distance: '460 km round trip (~3.5 hrs each way)',
+        meals: 'Lunch Stop in Agra',
+        stay: 'Same-Day Return to Delhi',
+        description:
+          'Early-morning pickup from your Delhi hotel, residence, or airport around 3:00–5:30 AM (timed to sunrise) for a smooth drive via the Yamuna Expressway. Experience the breathtaking Taj Mahal at sunrise, followed by a guided tour of red-sandstone Agra Fort. Enjoy a leisurely lunch at a clean Agra restaurant (plus an optional stop at local marble inlay artisans) before your comfortable same-day return transfer to Delhi.',
+        highlights: ['Early-morning Yamuna Expressway drive', 'Taj Mahal at golden sunrise', 'Agra Fort', 'Relaxed lunch & same-day return'],
+      },
+    ],
+    inclusions: [
+      'Private air-conditioned Sedan / Innova Crysta round-trip from Delhi NCR to Agra',
+      'Yamuna Expressway tolls, state border taxes, fuel, and parking charges',
+      'Bottled mineral water in the vehicle and punctual early-morning doorstep pickup',
+      'Experienced highway chauffeur and direct support from our Janakpuri, New Delhi office',
+      'Curated lunch stop arrangement in Agra',
+    ],
+    exclusions: [
+      'Taj Mahal and Agra Fort monument entry tickets (bookable online or on arrival)',
+      'Licensed Agra tour guide (optional add-on available on request)',
+      'Food and beverage bills beyond the chosen meal option, and personal tips',
+    ],
+    hotelTiers: [
+      {
+        category: 'Private AC Sedan (1–3 Pax)',
+        pricePerPerson: '₹2,999',
+        numericPrice: 2999,
+        stayStyle: 'Same-Day Private Dzire / Aura AC Cab',
+        properties: 'Doorstep Delhi/NCR pickup & drop via Yamuna Expressway (priced per person on 3–4 pax sharing)',
+        idealFor: 'Couples, solo visitors, and small groups on a tight schedule',
+      },
+      {
+        category: 'Private Innova Crysta + Guide',
+        pricePerPerson: '₹4,499',
+        numericPrice: 4499,
+        stayStyle: 'Spacious SUV + Licensed Monument Guide',
+        properties: 'Plush Innova Crysta cabin with government-approved Taj Mahal & Agra Fort guide',
+        idealFor: 'Families and international visitors wanting extra legroom and historical storytelling',
+      },
+    ],
+    departureDates: [
+      { month: 'All Months (Sat – Thu)', dates: 'Daily early-morning private departures', availability: 'Available' },
+      { month: 'Fridays', dates: 'Taj Mahal Closed — Book Sat to Thu', availability: 'Closed Fridays' },
+    ],
+    gallery: [
+      { src: IMAGES.agra, alt: 'Taj Mahal at sunrise reflected in the long Mughal garden pool', caption: 'Golden sunrise at the Taj Mahal', location: 'Agra' },
+      { src: IMAGES.goldenTriangle, alt: 'Mughal red sandstone architecture in warm morning sun', caption: 'Imperial Mughal stonework & Agra Fort', location: 'Agra Fort' },
+      { src: IMAGES.jaipur, alt: 'Heritage architecture across the Golden Triangle', caption: 'Extendable into a full Golden Triangle tour', location: 'Agra / Jaipur' },
+    ],
+    faqs: [
+      {
+        question: 'What time do we leave Delhi for the Sunrise Taj Mahal Agra Day Trip?',
+        answer:
+          'We recommend a 3:00 AM to 4:00 AM pickup from Delhi (or 5:30 AM for a relaxed morning visit) so you arrive via the Yamuna Expressway right as the Taj Mahal gates open at sunrise.',
+      },
+      {
+        question: 'Can we book the Agra Day Trip on a Friday?',
+        answer:
+          'The Taj Mahal is closed every Friday for prayers, so we operate the Agra Day Trip Saturday through Thursday only.',
+      },
+      {
+        question: 'Are Gatimaan Express train options also available for a same-day Agra trip?',
+        answer:
+          'Yes. If you prefer travelling by Gatimaan or Vande Bharat Express train from Hazrat Nizamuddin Station with a private car waiting at Agra Cantt, our desk can arrange tickets and transfers.',
+      },
+    ],
+    destinationSlugs: [],
+    relatedPackagePaths: ['/golden-triangle-tour', '/jaipur-weekend-trip', '/rishikesh-river-rafting'],
+    blogSlugs: [],
+  },
+];
