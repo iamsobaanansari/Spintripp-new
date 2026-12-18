@@ -44,7 +44,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Spintripp — Meet Founder Ranjan Mahajan & Our Travel Experts"
-        description="Meet Ranjan Mahajan, Founder of Spintripp in Janakpuri, New Delhi. Over 20 years of expertise in Chardham Yatra, holiday packages, air ticketing, Kashmir, Himachal & Kerala."
+        description="Meet Ranjan Mahajan, Founder of Spintripp in Janakpuri, New Delhi. 20+ years in Chardham Yatra, holiday packages, air ticketing, Kashmir, Himachal & Kerala."
         image={SITE_CONFIG.founder.photo}
         breadcrumbs={breadcrumbs}
         article={{

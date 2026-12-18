@@ -10,6 +10,7 @@ export interface BreadcrumbSchemaItem {
 
 export interface ProductSchemaProps {
   name: string;
+  sku: string;
   description: string;
   price: number;
   image: string;
@@ -105,11 +106,12 @@ export function buildSeoData(props: SeoHeadProps, pathname: string): ResolvedSeo
   const heroImageUrl = toCanonicalAssetUrl(image || IMAGES.kedarnath);
 
   const orgId = `${SITE_CONFIG.siteUrl}/#organization`;
+  const websiteId = `${SITE_CONFIG.siteUrl}/#website`;
   const logoObject = {
     '@type': 'ImageObject',
-    url: toCanonicalAssetUrl(SITE_CONFIG.logo.src),
-    width: SITE_CONFIG.logo.width,
-    height: SITE_CONFIG.logo.height,
+    url: toCanonicalAssetUrl(SITE_CONFIG.logo.squareSrc),
+    width: SITE_CONFIG.logo.squareWidth,
+    height: SITE_CONFIG.logo.squareHeight,
   };
 
   const resolvedBreadcrumbs: BreadcrumbSchemaItem[] =
@@ -192,6 +194,23 @@ export function buildSeoData(props: SeoHeadProps, pathname: string): ResolvedSeo
       ],
     },
     {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: SITE_CONFIG.siteUrl,
+      name: SITE_CONFIG.legalName,
+      alternateName: SITE_CONFIG.brandName,
+      inLanguage: 'en-IN',
+      publisher: { '@id': orgId },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_CONFIG.siteUrl}/packages?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
       '@type': 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
@@ -200,12 +219,7 @@ export function buildSeoData(props: SeoHeadProps, pathname: string): ResolvedSeo
       inLanguage: 'en-IN',
       datePublished: article?.datePublished ?? datePublished,
       dateModified: article?.dateModified ?? dateModified,
-      isPartOf: {
-        '@type': 'WebSite',
-        '@id': `${SITE_CONFIG.siteUrl}/#website`,
-        name: SITE_CONFIG.legalName,
-        url: SITE_CONFIG.siteUrl,
-      },
+      isPartOf: { '@id': websiteId },
       about: { '@id': orgId },
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -228,6 +242,7 @@ export function buildSeoData(props: SeoHeadProps, pathname: string): ResolvedSeo
     graph.push({
       '@type': 'Product',
       name: product.name,
+      sku: product.sku,
       description: product.description,
       image: toCanonicalAssetUrl(product.image),
       brand: {

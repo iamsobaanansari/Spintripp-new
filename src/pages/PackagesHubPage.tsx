@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
 import { PACKAGES } from '../data/packages';
 import { IMAGES, SITE_CONFIG } from '../data/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -28,8 +30,20 @@ const FILTER_TABS: { id: FilterCategory; label: string }[] = [
 ];
 
 export function PackagesHubPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [filter, setFilter] = useState<FilterCategory>('all');
   const [sort, setSort] = useState<SortOption>('recommended');
+  const query = (searchParams.get('q') ?? '').trim();
+
+  const updateQuery = (next: string) => {
+    const updated = new URLSearchParams(searchParams);
+    if (next.trim()) {
+      updated.set('q', next);
+    } else {
+      updated.delete('q');
+    }
+    setSearchParams(updated, { replace: true });
+  };
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -48,20 +62,30 @@ export function PackagesHubPage() {
               ? PACKAGES.filter((p) => p.pickup.toLowerCase().includes('delhi'))
               : PACKAGES.filter((p) => p.category === filter);
 
-    const list = [...base];
+    const q = query.toLowerCase();
+    const matched = q
+      ? base.filter((p) =>
+          [p.title, p.primaryKeyword, p.sku, p.pickup, p.shortHighlight, p.duration]
+            .join(' ')
+            .toLowerCase()
+            .includes(q)
+        )
+      : base;
+
+    const list = [...matched];
     if (sort === 'price-asc') {
       list.sort((a, b) => a.numericPrice - b.numericPrice);
     } else if (sort === 'duration-asc') {
       list.sort((a, b) => a.durationDays - b.durationDays);
     }
     return list;
-  }, [filter, sort]);
+  }, [filter, sort, query]);
 
   return (
     <>
       <SeoHead
         title="Chardham Yatra & Pan-India Tour Packages | Spintripp"
-        description="Compare all 16 Spintripp tour packages: Chardham Yatra, Kedarnath, Badrinath, Helicopter tours plus Goa, Kashmir, Golden Triangle, Kerala, Manali, Rishikesh, Jaipur, and Agra holidays."
+        description="Compare all 16 Spintripp packages: Chardham Yatra, Kedarnath, Badrinath & Helicopter tours plus Goa, Kashmir, Golden Triangle, Kerala, Manali & Jaipur."
         image={IMAGES.kedarnath}
         breadcrumbs={breadcrumbs}
       />
@@ -96,58 +120,111 @@ export function PackagesHubPage() {
             Filter and Compare Tour Packages
           </h2>
 
-          {/* Interactive Filter & Sort Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
-            <div
-              role="tablist"
-              aria-label="Filter tour packages"
-              className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F1E7F5] rounded-xl"
-            >
-              {FILTER_TABS.map((tab) => {
-                const active = filter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setFilter(tab.id)}
-                    className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#580869] text-white shadow-sm'
-                        : 'text-[#241529] hover:text-[#580869]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <label htmlFor="package-sort" className="text-xs font-medium text-[#6B5F73]">
-                Sort by
-              </label>
-              <select
-                id="package-sort"
-                name="sort"
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortOption)}
-                className="h-10 px-3 rounded-xl bg-white border border-[#580869]/15 text-sm font-medium text-[#241529] focus:outline-none focus:ring-2 focus:ring-[#580869]"
+          {/* Interactive Search, Filter & Sort Controls */}
+          <div className="flex flex-col gap-4 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div
+                role="tablist"
+                aria-label="Filter tour packages"
+                className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F1E7F5] rounded-xl"
               >
-                <option value="recommended">Recommended</option>
-                <option value="price-asc">Starting Price: Low to High</option>
-                <option value="duration-asc">Duration: Shortest First</option>
-              </select>
+                {FILTER_TABS.map((tab) => {
+                  const active = filter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setFilter(tab.id)}
+                      className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'bg-[#580869] text-white shadow-sm'
+                          : 'text-[#241529] hover:text-[#580869]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <div className="relative flex-1 sm:flex-initial sm:w-64">
+                  <Search
+                    className="w-4 h-4 text-[#6B5F73] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="package-search"
+                    type="search"
+                    name="q"
+                    aria-label="Search tour packages"
+                    placeholder="Search Kedarnath, Goa, Kashmir..."
+                    value={searchParams.get('q') ?? ''}
+                    onChange={(e) => updateQuery(e.target.value)}
+                    className="w-full h-10 pl-9 pr-8 rounded-xl bg-white border border-[#580869]/15 text-sm text-[#241529] placeholder:text-[#6B5F73]/70 focus:outline-none focus:ring-2 focus:ring-[#580869]"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      aria-label="Clear package search"
+                      onClick={() => updateQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6B5F73] hover:text-[#580869] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <label htmlFor="package-sort" className="text-xs font-medium text-[#6B5F73]">
+                    Sort by
+                  </label>
+                  <select
+                    id="package-sort"
+                    name="sort"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as SortOption)}
+                    className="h-10 px-3 rounded-xl bg-white border border-[#580869]/15 text-sm font-medium text-[#241529] focus:outline-none focus:ring-2 focus:ring-[#580869]"
+                  >
+                    <option value="recommended">Recommended</option>
+                    <option value="price-asc">Starting Price: Low to High</option>
+                    <option value="duration-asc">Duration: Shortest First</option>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Packages Grid — Unified Card Template for All 16 Packages */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredPackages.map((pkg) => (
-              <PackageCard key={pkg.slug} pkg={pkg} />
-            ))}
-          </div>
+          {filteredPackages.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {filteredPackages.map((pkg) => (
+                <PackageCard key={pkg.slug} pkg={pkg} />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl p-10 text-center shadow-[0_8px_30px_rgba(42,3,56,0.06)] space-y-3">
+              <p className="font-display text-xl font-semibold text-[#241529]">
+                No packages matched &ldquo;{query}&rdquo;
+              </p>
+              <p className="text-sm text-[#6B5F73]">
+                Try clearing your search or switching category tabs to see all {PACKAGES.length}{' '}
+                Spintripp tours.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter('all');
+                  updateQuery('');
+                }}
+                className="inline-flex items-center px-5 py-2.5 rounded-xl bg-[#580869] text-white text-sm font-semibold hover:bg-[#42054F] cursor-pointer"
+              >
+                Show All {PACKAGES.length} Packages
+              </button>
+            </div>
+          )}
 
           {/* Answer-Ready Selection Guide */}
           <article

@@ -1,0 +1,14 @@
+{
+  "name": "Spintripp — Chardham Yatra & India Tour Packages",
+  "short_name": "SpinTripp",
+  "icons": [
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#580869",
+  "background_color": "#FAF6FB",
+  "display": "standalone"
+}

@@ -42,6 +42,7 @@ export interface DepartureBatch {
 
 export interface TourPackage {
   slug: string;
+  sku: string;
   path: string;
   title: string;
   primaryKeyword: string;
@@ -84,6 +85,7 @@ export interface TourPackage {
 export const CHARDHAM_PACKAGES: TourPackage[] = [
   {
     slug: 'chardham-yatra-package',
+    sku: 'SPT-CHARDHAM-01',
     path: '/chardham-yatra-package',
     title: 'Chardham Yatra Package',
     primaryKeyword: 'Chardham Yatra Package',
@@ -377,12 +379,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'kedarnath-tour-package',
+    sku: 'SPT-KEDARNATH-01',
     path: '/kedarnath-tour-package',
     title: 'Kedarnath Tour Package',
     primaryKeyword: 'Kedarnath Tour Package',
     seoTitle: 'Kedarnath Tour Package 2027 (5 Days Ex-Haridwar) | SpinTripp',
     metaDescription:
-      '5-day Kedarnath Tour Package from Haridwar starting at ₹13,900. Includes Guptkashi & Kedarnath stays, pure veg meals, Yatra registration & helicopter/trek support.',
+      '5-day Kedarnath Tour Package from Haridwar starting at ₹13,900 with verified stays, pure veg meals, Yatra registration, and helicopter or trek support.',
     category: 'single-dham',
     duration: '5 Days / 4 Nights',
     durationDays: 5,
@@ -538,12 +541,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'kedarnath-yatra-from-delhi',
+    sku: 'SPT-KEDARNATH-02',
     path: '/kedarnath-yatra-from-delhi',
     title: 'Kedarnath Yatra from Delhi',
     primaryKeyword: 'Kedarnath Yatra from Delhi',
     seoTitle: 'Kedarnath Yatra from Delhi 2027 (6 Days) — All-Inclusive | SpinTripp',
     metaDescription:
-      'Seamless 6-day Kedarnath Yatra from Delhi starting at ₹16,500. Includes Delhi pickup, Guptkashi & Kedarnath stays, veg meals, Yatra registration & trek guidance.',
+      '6-day Kedarnath Yatra from Delhi starting at ₹16,500. Includes Delhi pickup, Guptkashi & Kedarnath stays, veg meals, Yatra registration & trek support.',
     category: 'delhi',
     duration: '6 Days / 5 Nights',
     durationDays: 6,
@@ -705,12 +709,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'badrinath-tour-package',
+    sku: 'SPT-BADRINATH-01',
     path: '/badrinath-tour-package',
     title: 'Badrinath Tour Package',
     primaryKeyword: 'Badrinath Tour Package',
     seoTitle: 'Badrinath Tour Package 2027 (4 Days Ex-Haridwar) | SpinTripp',
     metaDescription:
-      '4-day Badrinath Tour Package from Haridwar starting at ₹11,800. Road-accessible shrine ideal for elders, including Tapt Kund, Mana Village, Joshimath & Devprayag.',
+      '4-day Badrinath Tour Package from Haridwar starting at ₹11,800. Zero-trek road shrine for elders, including Tapt Kund, Mana Village & Joshimath stays.',
     category: 'single-dham',
     duration: '4 Days / 3 Nights',
     durationDays: 4,
@@ -846,12 +851,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'do-dham-yatra',
+    sku: 'SPT-DODHAM-01',
     path: '/do-dham-yatra',
     title: 'Do Dham Yatra Package',
     primaryKeyword: 'Do Dham Yatra Package',
     seoTitle: 'Do Dham Yatra Package 2027 — Kedarnath & Badrinath (7 Days) | SpinTripp',
     metaDescription:
-      '7-day Do Dham Yatra Package covering Kedarnath & Badrinath from Haridwar or Delhi starting at ₹21,500. Verified stays, veg meals, Chopta scenic route & Mana Village.',
+      '7-day Do Dham Yatra Package covering Kedarnath & Badrinath from Haridwar or Delhi at ₹21,500 with verified stays, veg meals, Chopta route & Mana Village.',
     category: 'circuit',
     duration: '7 Days / 6 Nights',
     durationDays: 7,
@@ -1018,6 +1024,7 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'yamunotri-tour-package',
+    sku: 'SPT-YAMUNOTRI-01',
     path: '/yamunotri-tour-package',
     title: 'Yamunotri Tour Package',
     primaryKeyword: 'Yamunotri Tour Package',
@@ -1152,12 +1159,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'gangotri-tour-package',
+    sku: 'SPT-GANGOTRI-01',
     path: '/gangotri-tour-package',
     title: 'Gangotri Tour Package',
     primaryKeyword: 'Gangotri Tour Package',
     seoTitle: 'Gangotri Tour Package 2027 (4 Days Ex-Haridwar) | SpinTripp',
     metaDescription:
-      '4-day Gangotri Tour Package from Haridwar starting at ₹11,600. Road-head temple darshan with zero trek, Harsil cedar valley, Gangnani hot springs & Uttarkashi stay.',
+      '4-day Gangotri Tour Package from Haridwar starting at ₹11,600. Zero-trek road darshan via Harsil cedar valley, Gangnani hot springs & Uttarkashi stays.',
     category: 'single-dham',
     duration: '4 Days / 3 Nights',
     durationDays: 4,
@@ -1286,12 +1294,13 @@ export const CHARDHAM_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'chardham-helicopter-package',
+    sku: 'SPT-CHARDHAM-HELI-01',
     path: '/chardham-helicopter-package',
     title: 'Chardham Yatra by Helicopter',
     primaryKeyword: 'Chardham Yatra by Helicopter',
     seoTitle: 'Chardham Yatra by Helicopter 2027 (6 Days Ex-Dehradun) | SpinTripp',
     metaDescription:
-      'Luxury 6-day Chardham Yatra by Helicopter from Dehradun starting at ₹2,05,000. Includes twin-engine charter flights, VIP darshan, luxury stays, palki & all meals.',
+      '6-day Chardham Yatra by Helicopter from Dehradun starting at ₹2,05,000 with charter flights, VIP darshan, luxury stays, Yamunotri palki & all veg meals.',
     category: 'helicopter',
     duration: '6 Days / 5 Nights',
     durationDays: 6,

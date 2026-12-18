@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Globe, MapPin, MessageCircle, Clock } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, MessageCircle, Clock } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
 
@@ -198,6 +198,15 @@ export function Footer() {
                     className="hover:text-[#C9A227] transition-colors tabular-nums font-medium"
                   >
                     {SITE_CONFIG.phoneDisplay}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Mail className="w-4 h-4 text-[#C9A227] mt-0.5 shrink-0" aria-hidden="true" />
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="hover:text-[#C9A227] transition-colors font-medium"
+                  >
+                    {SITE_CONFIG.email}
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">

@@ -63,6 +63,7 @@ export function PackageDetailPage({ pkg }: PackageDetailPageProps) {
         breadcrumbs={breadcrumbs}
         product={{
           name: pkg.primaryKeyword,
+          sku: pkg.sku,
           description: pkg.metaDescription,
           price: pkg.numericPrice,
           image: pkg.heroImage,
@@ -237,6 +238,10 @@ export function PackageDetailPage({ pkg }: PackageDetailPageProps) {
               </div>
 
               <dl className="mt-5 pt-5 border-t border-[#241529]/10 space-y-3 text-sm">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-[#6B5F73]">Package Code</dt>
+                  <dd className="font-semibold text-[#580869] text-right tabular-nums">{pkg.sku}</dd>
+                </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-[#6B5F73]">Best Season</dt>
                   <dd className="font-medium text-[#241529] text-right">{pkg.quickFacts.bestSeason}</dd>

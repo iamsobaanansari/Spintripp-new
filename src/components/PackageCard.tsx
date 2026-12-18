@@ -47,7 +47,7 @@ export function PackageCard({ pkg }: PackageCardProps) {
           </div>
           <Link
             to={pkg.path}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#B58F1B] text-[#2A0338] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#B58F1B] text-[#2A0338] text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
           >
             <span>View Itinerary</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

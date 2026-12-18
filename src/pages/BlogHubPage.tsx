@@ -19,7 +19,7 @@ export function BlogHubPage() {
     <>
       <SeoHead
         title="Chardham Yatra Travel Guides & 2027 Planning Blog | Spintripp"
-        description="Practical 2027 Chardham Yatra guides by Ranjan Mahajan and the Spintripp team: registration steps, Kedarnath trek prep, Delhi budget breakdown, and packing checklist."
+        description="Practical 2027 Chardham Yatra guides by Ranjan Mahajan & Spintripp: registration steps, Kedarnath trek prep, Delhi budget breakdown, and packing list."
         image={IMAGES.haridwar}
         breadcrumbs={breadcrumbs}
       />

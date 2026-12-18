@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, MessageCircle, Phone } from 'lucide-react';
+import { ChevronDown, Menu, X, MessageCircle, Phone, Mail } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
 
@@ -239,8 +239,17 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Zone 3: Click-to-Call Phone + Gold WhatsApp CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-3 xl:gap-4 shrink-0">
+        {/* Zone 3: Email, Click-to-Call Phone + Gold WhatsApp CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-2.5 xl:gap-3.5 shrink-0">
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-[#6B5F73] hover:text-[#580869] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#580869] rounded-lg px-1.5 py-1"
+            aria-label={`Email Spintripp at ${SITE_CONFIG.email}`}
+          >
+            <Mail className="w-3.5 h-3.5 shrink-0 text-[#580869]" aria-hidden="true" />
+            <span>{SITE_CONFIG.email}</span>
+          </a>
+
           <a
             href={SITE_CONFIG.phoneHref}
             className="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#580869] rounded-lg px-1.5 py-1"
@@ -412,6 +421,13 @@ export function Header() {
             </Link>
 
             <div className="pt-3 border-t border-[#580869]/10 space-y-2.5">
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#580869]/15 text-[#580869] text-sm font-medium"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Email {SITE_CONFIG.email}</span>
+              </a>
               <a
                 href={SITE_CONFIG.phoneHref}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F1E7F5] text-[#580869] text-sm font-semibold tabular-nums"

@@ -157,7 +157,7 @@ export const DESTINATIONS: Destination[] = [
     openingWindow: 'Akshaya Tritiya to Diwali (Oct/Nov)',
     seoTitle: 'Gangotri Dham Travel Guide 2027 — Altitude, Harsil Route & Packages | SpinTripp',
     metaDescription:
-      'Discover Gangotri Dham at 3,100 m: zero-trek road access via scenic Harsil Valley, spiritual history of Maa Ganga, best time to visit, and curated tour packages.',
+      'Discover Gangotri Dham at 3,100 m: zero-trek road access via scenic Harsil Valley, Maa Ganga temple history, best time to visit, and curated tour packages.',
     shortDescription:
       'Peaceful white-granite shrine of Goddess Ganga framed by towering deodar forests and the emerald Bhagirathi River.',
     heroImage: IMAGES.gangotri,

@@ -24,9 +24,12 @@ export const SITE_CONFIG = {
   siteUpdatedIso: '2026-12-12',
   siteUpdatedDisplay: '12 Dec 2026',
   logo: {
-    src: '/assets/spintripp-logo.png',
+    src: '/assets/aistudio/spintripp-logo_c9482bbb.png',
     width: 640,
     height: 324,
+    squareSrc: '/assets/spintripp-logo-square.png',
+    squareWidth: 512,
+    squareHeight: 512,
     alt: 'SpinTripp — Chardham Yatra & India Tour Packages',
   },
   founder: {

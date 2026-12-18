@@ -1,6 +1,6 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Search, Compass } from 'lucide-react';
+import { ArrowRight, Search, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
 import { IMAGES, SITE_CONFIG } from '../data/siteConfig';
 import { DESTINATIONS } from '../data/destinations';
 import { PACKAGES } from '../data/packages';
@@ -10,6 +10,35 @@ import { PackageCard } from '../components/PackageCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { CtaBand } from '../components/CtaBand';
 import { SeoHead } from '../components/SeoHead';
+import { RevealOnScroll } from '../components/RevealOnScroll';
+
+const HERO_SLIDES = [
+  {
+    src: IMAGES.kedarnath,
+    alt: 'Golden hour view of Kedarnath Temple nestled beneath snow-capped Himalayan peaks',
+    label: 'Kedarnath Jyotirlinga · 3,583 m',
+  },
+  {
+    src: IMAGES.badrinath,
+    alt: 'Colourful Badrinath Temple along the Alaknanda River framed by Neelkanth Peak',
+    label: 'Badrinath Dham · 3,133 m',
+  },
+  {
+    src: IMAGES.gangotri,
+    alt: 'White granite Gangotri Temple beside the emerald Bhagirathi River and deodar pines',
+    label: 'Gangotri Dham · 3,100 m',
+  },
+  {
+    src: IMAGES.haridwar,
+    alt: 'Evening Ganga Aarti lamps illuminating Har Ki Pauri ghat in Haridwar',
+    label: 'Haridwar Ganga Aarti · Yatra Gateway',
+  },
+  {
+    src: IMAGES.helicopter,
+    alt: 'Charter helicopter flying above snow-capped Garhwal Himalayan ridges',
+    label: 'Chardham by Helicopter · 6 Days Ex-Dehradun',
+  },
+];
 
 const HOME_FAQS = [
   {
@@ -131,6 +160,25 @@ export function HomePage() {
   const [selectedRoute, setSelectedRoute] = useState('/chardham-yatra-package');
   const [selectedMonth, setSelectedMonth] = useState('May 2027');
   const [selectedMode, setSelectedMode] = useState('road');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+
+  useEffect(() => {
+    if (carouselPaused || typeof window === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused]);
+
+  const goPrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const goNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
 
   const popularPackages = [
     PACKAGES.find((p) => p.slug === 'chardham-yatra-package')!,
@@ -151,7 +199,7 @@ export function HomePage() {
     <>
       <SeoHead
         title="Spintripp — Chardham Yatra & Himalayan Tour Packages 2027"
-        description="Plan your 2027 Chardham Yatra, Kedarnath, Badrinath, Gangotri, Yamunotri & Helicopter tour packages with Spintripp in Janakpuri, New Delhi. Call 09953223647."
+        description="Plan 2027 Chardham Yatra, Kedarnath, Badrinath, Gangotri, Yamunotri & Helicopter tours with Spintripp in Janakpuri, New Delhi. Call 09953223647."
         image={IMAGES.kedarnath}
         breadcrumbs={[{ name: 'Home', path: '/' }]}
         faqs={HOME_FAQS}
@@ -177,17 +225,35 @@ export function HomePage() {
         }}
       />
 
-      {/* Hero Section — Full-bleed Photography Anchor */}
-      <section aria-labelledby="chardham-yatra-hero" className="relative bg-[#2A0338] text-white overflow-hidden">
+      {/* Hero Section — Full-bleed Auto-Rotating Photography Anchor */}
+      <section
+        aria-labelledby="chardham-yatra-hero"
+        aria-roledescription="carousel"
+        onMouseEnter={() => setCarouselPaused(true)}
+        onMouseLeave={() => setCarouselPaused(false)}
+        onFocusCapture={() => setCarouselPaused(true)}
+        onBlurCapture={() => setCarouselPaused(false)}
+        className="relative bg-[#2A0338] text-white overflow-hidden"
+      >
         <div className="absolute inset-0">
-          <SafeImage
-            src={IMAGES.kedarnath}
-            alt="Golden hour view of Kedarnath Temple nestled beneath snow-capped Himalayan peaks"
-            eager
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2A0338]/90 via-[#2A0338]/70 to-[#2A0338]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/85 via-transparent to-[#2A0338]/25" />
+          {HERO_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.label}
+              aria-hidden={idx !== activeSlide}
+              className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
+                idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <SafeImage
+                src={slide.src}
+                alt={slide.alt}
+                eager={idx === 0}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2A0338]/92 via-[#2A0338]/70 to-[#2A0338]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/88 via-transparent to-[#2A0338]/25" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-28">
@@ -297,12 +363,54 @@ export function HomePage() {
 
             <button
               type="submit"
-              className="h-11 px-5 rounded-xl bg-[#580869] hover:bg-[#42054F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+              className="h-11 px-5 rounded-xl bg-[#580869] hover:bg-[#42054F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Find Itinerary</span>
             </button>
           </form>
+
+          {/* Subtle Hero Carousel Controls */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 max-w-5xl text-xs text-white/80">
+            <p className="font-medium tracking-wide" aria-live="polite">
+              {HERO_SLIDES[activeSlide].label}
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose hero slide">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeSlide}
+                    aria-label={`Show slide ${idx + 1}: ${slide.label}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeSlide ? 'w-6 bg-[#C9A227]' : 'w-2 bg-white/40 hover:bg-white/70'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={goPrevSlide}
+                  aria-label="Previous hero photo"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 inline-flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNextSlide}
+                  aria-label="Next hero photo"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 inline-flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -427,46 +535,45 @@ export function HomePage() {
           </header>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DESTINATIONS.map((dest) => (
-              <article
-                key={dest.slug}
-                className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_18px_42px_rgba(42,3,56,0.12)] transition-all duration-200 hover:-translate-y-1 flex flex-col"
-              >
-                <Link to={dest.path} className="block relative aspect-[4/3] overflow-hidden bg-[#2A0338]">
-                  <SafeImage
-                    src={dest.heroImage}
-                    alt={dest.heroAlt}
-                    fallbackTitle={dest.name}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/70 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-4 text-xs font-medium text-white/90 tabular-nums">
-                    Elevation {dest.altitude.split(' ')[0]} m
-                  </span>
-                </Link>
-                <div className="p-5 flex-1 flex flex-col">
-                  <p className="text-xs font-medium text-[#9A7A16] mb-1">
-                    {dest.deity.split('(')[0].trim()}
-                  </p>
-                  <h3
-                    id={`destination-${dest.slug}`}
-                    className="font-display text-xl font-semibold text-[#241529] group-hover:text-[#580869] transition-colors"
-                  >
-                    <Link to={dest.path}>{dest.name} Dham</Link>
-                  </h3>
-                  <p className="mt-2 text-sm text-[#6B5F73] leading-relaxed flex-1">
-                    {dest.shortDescription}
-                  </p>
-                  <Link
-                    to={dest.path}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#580869]"
-                  >
-                    <span>Read {dest.name} guide</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            {DESTINATIONS.map((dest, idx) => (
+              <RevealOnScroll key={dest.slug} delayMs={idx * 60} className="h-full">
+                <article className="h-full group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_18px_42px_rgba(42,3,56,0.12)] transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                  <Link to={dest.path} className="block relative aspect-[4/3] overflow-hidden bg-[#2A0338]">
+                    <SafeImage
+                      src={dest.heroImage}
+                      alt={dest.heroAlt}
+                      fallbackTitle={dest.name}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2A0338]/70 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-4 text-xs font-medium text-white/90 tabular-nums">
+                      Elevation {dest.altitude.split(' ')[0]} m
+                    </span>
                   </Link>
-                </div>
-              </article>
+                  <div className="p-5 flex-1 flex flex-col">
+                    <p className="text-xs font-medium text-[#9A7A16] mb-1">
+                      {dest.deity.split('(')[0].trim()}
+                    </p>
+                    <h3
+                      id={`destination-${dest.slug}`}
+                      className="font-display text-xl font-semibold text-[#241529] group-hover:text-[#580869] transition-colors"
+                    >
+                      <Link to={dest.path}>{dest.name} Dham</Link>
+                    </h3>
+                    <p className="mt-2 text-sm text-[#6B5F73] leading-relaxed flex-1">
+                      {dest.shortDescription}
+                    </p>
+                    <Link
+                      to={dest.path}
+                      className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#580869]"
+                    >
+                      <span>Read {dest.name} guide</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </article>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -496,14 +603,16 @@ export function HomePage() {
               to="/packages"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#580869] hover:text-[#2A0338] whitespace-nowrap"
             >
-              <span>Compare all 8 packages</span>
+              <span>Compare all {PACKAGES.length} packages</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </header>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {popularPackages.map((pkg) => (
-              <PackageCard key={pkg.slug} pkg={pkg} />
+            {popularPackages.map((pkg, idx) => (
+              <RevealOnScroll key={pkg.slug} delayMs={idx * 60} className="h-full">
+                <PackageCard pkg={pkg} />
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -530,21 +639,23 @@ export function HomePage() {
           </header>
 
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {BOOKING_STEPS.map((item) => (
+            {BOOKING_STEPS.map((item, idx) => (
               <li
                 key={item.id}
-                className="bg-[#FAF6FB] rounded-2xl p-6 shadow-[0_6px_22px_rgba(42,3,56,0.04)]"
+                className="bg-[#FAF6FB] rounded-2xl p-6 shadow-[0_6px_22px_rgba(42,3,56,0.04)] hover:shadow-[0_14px_32px_rgba(42,3,56,0.09)] transition-all duration-200 hover:-translate-y-0.5"
               >
-                <span className="font-display text-2xl font-bold text-[#C9A227] tabular-nums">
-                  Step {item.step}
-                </span>
-                <h3
-                  id={item.id}
-                  className="mt-2 font-display text-xl font-semibold text-[#241529]"
-                >
-                  {item.name}
-                </h3>
-                <p className="mt-2.5 text-sm text-[#6B5F73] leading-relaxed">{item.text}</p>
+                <RevealOnScroll delayMs={idx * 50}>
+                  <span className="font-display text-2xl font-bold text-[#C9A227] tabular-nums">
+                    Step {item.step}
+                  </span>
+                  <h3
+                    id={item.id}
+                    className="mt-2 font-display text-xl font-semibold text-[#241529]"
+                  >
+                    {item.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-[#6B5F73] leading-relaxed">{item.text}</p>
+                </RevealOnScroll>
               </li>
             ))}
           </ol>
@@ -665,21 +776,20 @@ export function HomePage() {
             </header>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {TESTIMONIALS.map((t) => (
-                <blockquote
-                  key={t.name}
-                  className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(42,3,56,0.06)] flex flex-col justify-between"
-                >
-                  <p className="text-sm sm:text-base text-[#241529] leading-relaxed">
-                    “{t.quote}”
-                  </p>
-                  <footer className="mt-6 pt-4 border-t border-[#241529]/10">
-                    <p className="font-semibold text-sm text-[#580869]">{t.name}</p>
-                    <p className="text-xs text-[#6B5F73] mt-0.5">
-                      {t.location} · {t.trip}
+              {TESTIMONIALS.map((t, idx) => (
+                <RevealOnScroll key={t.name} delayMs={idx * 60} className="h-full">
+                  <blockquote className="h-full bg-white rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_16px_36px_rgba(42,3,56,0.1)] transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between">
+                    <p className="text-sm sm:text-base text-[#241529] leading-relaxed">
+                      “{t.quote}”
                     </p>
-                  </footer>
-                </blockquote>
+                    <footer className="mt-6 pt-4 border-t border-[#241529]/10">
+                      <p className="font-semibold text-sm text-[#580869]">{t.name}</p>
+                      <p className="text-xs text-[#6B5F73] mt-0.5">
+                        {t.location} · {t.trip}
+                      </p>
+                    </footer>
+                  </blockquote>
+                </RevealOnScroll>
               ))}
             </div>
           </div>

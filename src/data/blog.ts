@@ -111,7 +111,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Kedarnath Yatra Registration Guide 2027',
     seoTitle: 'Kedarnath Yatra Registration Guide 2027 — Step-by-Step Online Pass | SpinTripp',
     metaDescription:
-      'Step-by-step 2027 Kedarnath & Chardham Yatra registration guide: official portal steps, documents needed, QR verification checkpoints & IRCTC helicopter booking tips.',
+      'Step-by-step 2027 Kedarnath & Chardham Yatra registration guide: official portal steps, documents, QR checkpoints & IRCTC helicopter booking tips.',
     category: 'Registration & Permits',
     readTime: '6 min read',
     publishedDate: '18 Jan 2027',
@@ -170,7 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Kedarnath Trek Difficulty & Preparation',
     seoTitle: 'Kedarnath Trek Difficulty & Preparation — 16 km Trail Breakdown | SpinTripp',
     metaDescription:
-      'Honest breakdown of the 16 km Gaurikund to Kedarnath trek: elevation gain, steep stretches, 4-week fitness prep, oxygen tips, and pony/palki/helicopter alternatives.',
+      'Honest guide to the 16 km Gaurikund to Kedarnath trek: elevation gain, steep stretches, 4-week fitness prep, oxygen tips & pony/helicopter alternatives.',
     category: 'Trek & Fitness',
     readTime: '7 min read',
     publishedDate: '22 Jan 2027',
@@ -228,7 +228,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Chardham Yatra Budget from Delhi',
     seoTitle: 'Chardham Yatra Budget from Delhi 2027 — Transparent Cost Breakdown | SpinTripp',
     metaDescription:
-      'Realistic 2027 Chardham Yatra cost breakdown from Delhi: road package tiers, private cab vs group Tempo Traveller pricing, pony/heli extras, and money-saving tips.',
+      'Realistic 2027 Chardham Yatra cost breakdown from Delhi: road package tiers, private Innova vs group Tempo Traveller pricing, extras & saving tips.',
     category: 'Budget & Costs',
     readTime: '6 min read',
     publishedDate: '27 Jan 2027',
@@ -291,7 +291,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Chardham Yatra Packing Checklist',
     seoTitle: 'Chardham Yatra Packing Checklist 2027 — Clothing, Gear & Medicines | SpinTripp',
     metaDescription:
-      'Printable 2027 Chardham Yatra packing checklist: 3-layer Himalayan clothing, rain gear, trekking shoes, essential medicines, documents & helicopter duffel rules.',
+      'Printable 2027 Chardham Yatra packing checklist: 3-layer Himalayan clothing, rain gear, trekking shoes, medicines, documents & helicopter duffel rules.',
     category: 'Packing & Gear',
     readTime: '5 min read',
     publishedDate: '01 Feb 2027',

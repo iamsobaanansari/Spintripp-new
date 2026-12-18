@@ -4,6 +4,7 @@ import type { TourPackage } from './packages';
 export const PAN_INDIA_PACKAGES: TourPackage[] = [
   {
     slug: 'romantic-goa-getaway',
+    sku: 'SPT-GOA-01',
     path: '/romantic-goa-getaway',
     title: 'Romantic Goa Getaway',
     primaryKeyword: 'Romantic Goa Getaway Package',
@@ -147,6 +148,7 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'kashmir-paradise-tour',
+    sku: 'SPT-KASHMIR-01',
     path: '/kashmir-paradise-tour',
     title: 'Kashmir Paradise',
     primaryKeyword: 'Kashmir Paradise Tour Package',
@@ -317,12 +319,13 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'golden-triangle-tour',
+    sku: 'SPT-GOLDENTRIANGLE-01',
     path: '/golden-triangle-tour',
     title: 'Golden Triangle Tour',
     primaryKeyword: 'Golden Triangle Tour Package',
     seoTitle: 'Golden Triangle Tour Package (4N/5D) — Delhi, Agra & Jaipur | SpinTripp',
     metaDescription:
-      'Discover India’s iconic Delhi, Agra, and Jaipur heritage circuit in 4N/5D starting at ₹24,999. Covers Red Fort, Taj Mahal, Fatehpur Sikri, Amber Fort & Hawa Mahal.',
+      'Discover India’s Delhi, Agra & Jaipur heritage circuit in 4N/5D from ₹24,999. Covers Red Fort, Taj Mahal, Fatehpur Sikri, Amber Fort & Hawa Mahal.',
     category: 'pan-india',
     duration: '4N/5D',
     durationDays: 5,
@@ -469,12 +472,13 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'kerala-family-fun',
+    sku: 'SPT-KERALA-01',
     path: '/kerala-family-fun',
     title: 'Kerala Family Fun',
     primaryKeyword: 'Kerala Family Fun Tour Package',
     seoTitle: 'Kerala Family Fun Tour Package (6N/7D) — Kochi, Munnar, Thekkady & Alleppey | SpinTripp',
     metaDescription:
-      'Plan a 6N/7D Kerala Family Fun holiday from ₹38,999 covering Fort Kochi, Munnar tea estates, Eravikulam National Park, Thekkady Periyar sanctuary & Alleppey houseboat.',
+      'Plan a 6N/7D Kerala Family Fun holiday from ₹38,999 covering Fort Kochi, Munnar tea estates, Eravikulam Park, Thekkady sanctuary & Alleppey houseboat.',
     category: 'pan-india',
     duration: '6N/7D',
     durationDays: 7,
@@ -647,12 +651,13 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'manali-trekking-adventure',
+    sku: 'SPT-MANALI-01',
     path: '/manali-trekking-adventure',
     title: 'Manali Trekking Adventure',
     primaryKeyword: 'Manali Trekking Adventure Package',
     seoTitle: 'Manali Trekking Adventure (4N/5D) — Solang Valley, Atal Tunnel & Trek | SpinTripp',
     metaDescription:
-      'Book a 4N/5D Manali Trekking Adventure starting at ₹16,999 covering Hadimba Temple, Solang Valley paragliding, Rohtang Pass / Atal Tunnel–Sissu, and Himalayan trekking.',
+      'Book a 4N/5D Manali Trekking Adventure from ₹16,999 covering Hadimba Temple, Solang Valley paragliding, Atal Tunnel–Sissu & guided Himalayan trekking.',
     category: 'pan-india',
     duration: '4N/5D',
     durationDays: 5,
@@ -805,12 +810,13 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'rishikesh-river-rafting',
+    sku: 'SPT-RISHIKESH-01',
     path: '/rishikesh-river-rafting',
     title: 'Rishikesh River Rafting',
     primaryKeyword: 'Rishikesh River Rafting Package',
     seoTitle: 'Rishikesh River Rafting Package (2N/3D) — 16 km Rafting, Ganga Aarti & Yoga | SpinTripp',
     metaDescription:
-      'Experience a thrilling 2N/3D Rishikesh River Rafting trip from ₹9,999 featuring Triveni Ghat Ganga Aarti, 16 km Ganges white-water rafting, yoga, and Laxman Jhula.',
+      'Book a 2N/3D Rishikesh River Rafting trip from ₹9,999 with Triveni Ghat Ganga Aarti, 16 km Ganges white-water rafting, evening yoga, and Laxman Jhula.',
     category: 'pan-india',
     duration: '2N/3D',
     durationDays: 3,
@@ -938,6 +944,7 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'jaipur-weekend-trip',
+    sku: 'SPT-JAIPUR-01',
     path: '/jaipur-weekend-trip',
     title: 'Jaipur Weekend Trip',
     primaryKeyword: 'Jaipur Weekend Trip Package',
@@ -1055,12 +1062,13 @@ export const PAN_INDIA_PACKAGES: TourPackage[] = [
   },
   {
     slug: 'agra-day-trip',
+    sku: 'SPT-AGRA-01',
     path: '/agra-day-trip',
     title: 'Agra Day Trip',
     primaryKeyword: 'Agra Day Trip from Delhi',
     seoTitle: 'Agra Day Trip (1 Day) — Sunrise Taj Mahal & Agra Fort Tour | SpinTripp',
     metaDescription:
-      'Book a seamless 1-Day Agra Day Trip from Delhi starting at ₹2,999 featuring sunrise Taj Mahal visit, Agra Fort, lunch stop, and same-day return via Yamuna Expressway.',
+      'Book a 1-Day Agra Day Trip from Delhi starting at ₹2,999 with sunrise Taj Mahal visit, Agra Fort, lunch stop, and same-day return via Yamuna Expressway.',
     category: 'pan-india',
     duration: '1 Day',
     durationDays: 1,

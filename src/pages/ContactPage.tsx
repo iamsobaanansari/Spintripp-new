@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Phone, Globe, MapPin, Clock, MessageCircle, CheckCircle2, Building2 } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, Clock, MessageCircle, CheckCircle2, Building2 } from 'lucide-react';
 import { SITE_CONFIG, IMAGES, getWhatsAppUrl } from '../data/siteConfig';
 import { PACKAGES } from '../data/packages';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -36,14 +36,16 @@ export function ContactPage() {
     notes: '',
   });
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Contact', path: '/contact' },
   ];
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanedPhone = form.phone.replace(/[^\d+]/g, '');
     if (!form.name.trim() || form.name.trim().length < 2) {
@@ -58,8 +60,42 @@ export function ContactPage() {
       setError('Please enter a valid email address or leave it blank.');
       return;
     }
+
     setError(null);
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          sourceUrl: typeof window !== 'undefined' ? window.location.href : 'https://spintripp.in/contact',
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        emailed?: boolean;
+        referenceId?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok || !data?.emailed) {
+        setError(
+          data?.error ||
+            'Unable to email your enquiry right now. Please email info@spintripp.in or message us directly on WhatsApp.'
+        );
+        return;
+      }
+
+      setReferenceId(data.referenceId ?? null);
+      setSubmitted(true);
+    } catch {
+      setError(
+        'Network error submitting enquiry. Please email info@spintripp.in or send your details on WhatsApp.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const whatsappSummary = `Namaste Spintripp! My name is ${form.name || 'a pilgrim'}. I am enquiring about ${form.interest} for ${form.travellers} traveller(s) in ${form.travelMonth}. Phone: ${form.phone}.${form.email ? ` Email: ${form.email}.` : ''} ${form.notes ? `Notes: ${form.notes}` : ''}`;
@@ -150,6 +186,19 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-[#580869] mt-0.5 shrink-0" aria-hidden="true" />
+                    <div>
+                      <span className="block text-xs text-[#6B5F73]">Email Desk</span>
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="font-semibold text-[#580869] hover:text-[#2A0338] underline underline-offset-4 text-base"
+                      >
+                        {SITE_CONFIG.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
                     <MessageCircle className="w-5 h-5 text-[#C9A227] mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
                       <span className="block text-xs text-[#6B5F73]">WhatsApp Desk</span>
@@ -232,9 +281,11 @@ export function ContactPage() {
                   <p className="text-base text-[#6B5F73] max-w-lg mx-auto leading-relaxed">
                     Your enquiry for <strong className="text-[#241529]">{form.interest}</strong>{' '}
                     ({form.travelMonth}, {form.travellers} traveller
-                    {Number(form.travellers) > 1 ? 's' : ''}) has been received by our New Delhi
-                    desk. We will contact you on <span className="tabular-nums">{form.phone}</span>{' '}
-                    during office hours ({SITE_CONFIG.hours}).
+                    {Number(form.travellers) > 1 ? 's' : ''}) has been sent to{' '}
+                    <span className="font-medium text-[#580869]">{SITE_CONFIG.email}</span>. We will
+                    contact you on <span className="tabular-nums">{form.phone}</span> during office
+                    hours ({SITE_CONFIG.hours}).
+                    {referenceId ? ` Reference: ${referenceId}.` : ''}
                   </p>
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a
@@ -248,7 +299,10 @@ export function ContactPage() {
                     </a>
                     <button
                       type="button"
-                      onClick={() => setSubmitted(false)}
+                      onClick={() => {
+                        setSubmitted(false);
+                        setReferenceId(null);
+                      }}
                       className="text-sm font-semibold text-[#580869] hover:underline cursor-pointer"
                     >
                       Submit another enquiry
@@ -278,9 +332,25 @@ export function ContactPage() {
                   {error && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-xl bg-[#FDF2F2] border border-[#9B1C1C]/20 text-sm text-[#9B1C1C]"
+                      className="p-3.5 rounded-xl bg-[#FDF2F2] border border-[#9B1C1C]/20 text-sm text-[#9B1C1C] space-y-2"
                     >
-                      {error}
+                      <p>{error}</p>
+                      <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                        <a
+                          href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Tour Enquiry: ${form.interest}`)}&body=${encodeURIComponent(whatsappSummary)}`}
+                          className="underline hover:text-[#580869]"
+                        >
+                          Email {SITE_CONFIG.email} directly
+                        </a>
+                        <a
+                          href={getWhatsAppUrl(whatsappSummary)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-[#580869]"
+                        >
+                          Open in WhatsApp
+                        </a>
+                      </div>
                     </div>
                   )}
 
@@ -415,9 +485,10 @@ export function ContactPage() {
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
                     <button
                       type="submit"
-                      className="px-7 py-3.5 rounded-xl bg-[#C9A227] hover:bg-[#B58F1B] text-[#2A0338] text-sm font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                      disabled={submitting}
+                      className="px-7 py-3.5 rounded-xl bg-[#C9A227] hover:bg-[#B58F1B] disabled:opacity-60 text-[#2A0338] text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
                     >
-                      Request Itinerary &amp; Tariff
+                      {submitting ? 'Sending Enquiry...' : 'Request Itinerary & Tariff'}
                     </button>
                     <a
                       href={getWhatsAppUrl(whatsappSummary)}
