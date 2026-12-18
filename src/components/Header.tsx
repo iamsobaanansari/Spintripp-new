@@ -93,9 +93,12 @@ export function Header() {
         {/* Zone 1: Official SpinTripp Logo */}
         <Link
           to="/"
+          aria-label="SpinTripp Home"
+          title="SpinTripp Home"
           className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#580869] rounded-lg shrink-0"
         >
           <BrandLogo size={scrolled ? 'sm' : 'md'} />
+          <span className="sr-only">SpinTripp Home</span>
         </Link>
 
         {/* Zone 2: Primary Navigation (Exact Sitemap Spec) */}

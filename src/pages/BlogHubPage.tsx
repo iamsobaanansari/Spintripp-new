@@ -55,7 +55,11 @@ export function BlogHubPage() {
 
           {/* Featured Guide */}
           <article className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_18px_42px_rgba(42,3,56,0.12)] transition-all duration-200 grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <Link to={featured.path} className="lg:col-span-6 block overflow-hidden bg-[#2A0338]">
+            <Link
+              to={featured.path}
+              aria-label={`Read ${featured.title}`}
+              className="lg:col-span-6 block overflow-hidden bg-[#2A0338]"
+            >
               <SafeImage
                 src={featured.heroImage}
                 alt={featured.heroAlt}
@@ -63,6 +67,7 @@ export function BlogHubPage() {
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="w-full h-full min-h-[260px] object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              <span className="sr-only">Read {featured.title}</span>
             </Link>
             <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-center">
               <p className="text-xs text-[#6B5F73] mb-2">
@@ -102,7 +107,11 @@ export function BlogHubPage() {
                 key={post.slug}
                 className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(42,3,56,0.06)] hover:shadow-[0_18px_42px_rgba(42,3,56,0.12)] transition-all duration-200 hover:-translate-y-1 flex flex-col"
               >
-                <Link to={post.path} className="block aspect-[16/9] overflow-hidden bg-[#2A0338]">
+                <Link
+                  to={post.path}
+                  aria-label={`Read ${post.title}`}
+                  className="block aspect-[16/9] overflow-hidden bg-[#2A0338]"
+                >
                   <SafeImage
                     src={post.heroImage}
                     alt={post.heroAlt}
@@ -110,6 +119,7 @@ export function BlogHubPage() {
                     sizes="(max-width: 768px) 100vw, 560px"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <span className="sr-only">Read {post.title}</span>
                 </Link>
                 <div className="p-6 sm:p-7 flex-1 flex flex-col">
                   <p className="text-xs text-[#6B5F73] mb-2">

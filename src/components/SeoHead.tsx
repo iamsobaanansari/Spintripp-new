@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { IMAGES, SITE_CONFIG } from '../data/siteConfig';
 import { FaqItem } from '../data/packages';
@@ -38,7 +38,7 @@ export interface HowToSchemaProps {
   steps: HowToStepItem[];
 }
 
-interface SeoHeadProps {
+export interface SeoHeadProps {
   title: string;
   description: string;
   image?: string;
@@ -51,6 +51,19 @@ interface SeoHeadProps {
   dateModified?: string;
   speakableSelectors?: string[];
 }
+
+export interface ResolvedSeoData {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: 'website' | 'article';
+  heroImageUrl: string;
+  jsonLd: Record<string, unknown>;
+}
+
+export type SeoCollectorFn = (data: ResolvedSeoData) => void;
+
+export const SeoCollectorContext = createContext<SeoCollectorFn | null>(null);
 
 function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
@@ -67,74 +80,90 @@ function toCanonicalAssetUrl(path: string): string {
   return `${SITE_CONFIG.siteUrl}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-export function SeoHead({
-  title,
-  description,
-  image,
-  breadcrumbs,
-  product,
-  faqs,
-  article,
-  howTo,
-  datePublished = SITE_CONFIG.sitePublishedIso,
-  dateModified = SITE_CONFIG.siteUpdatedIso,
-  speakableSelectors = ['.speakable-summary', '.speakable-answer', '.faq-answer'],
-}: SeoHeadProps) {
-  const { pathname } = useLocation();
+export function normalizeCanonicalPath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.replace(/\/+$/, '');
+}
 
-  useEffect(() => {
-    document.title = title;
-    const canonicalUrl = `${SITE_CONFIG.siteUrl}${pathname === '/' ? '' : pathname}`;
-    const heroImageUrl = toCanonicalAssetUrl(image || IMAGES.kedarnath);
+export function buildSeoData(props: SeoHeadProps, pathname: string): ResolvedSeoData {
+  const {
+    title,
+    description,
+    image,
+    breadcrumbs,
+    product,
+    faqs,
+    article,
+    howTo,
+    datePublished = SITE_CONFIG.sitePublishedIso,
+    dateModified = SITE_CONFIG.siteUpdatedIso,
+    speakableSelectors = ['.speakable-summary', '.speakable-answer', '.faq-answer'],
+  } = props;
 
-    setMetaTag('name', 'description', description);
-    setMetaTag('property', 'og:title', title);
-    setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('property', 'og:type', article ? 'article' : 'website');
-    setMetaTag('property', 'og:image', heroImageUrl);
-    setMetaTag('name', 'twitter:title', title);
-    setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:image', heroImageUrl);
+  const normalizedPath = normalizeCanonicalPath(pathname);
+  const canonicalUrl = `${SITE_CONFIG.siteUrl}${normalizedPath}`;
+  const heroImageUrl = toCanonicalAssetUrl(image || IMAGES.kedarnath);
 
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', canonicalUrl);
+  const orgId = `${SITE_CONFIG.siteUrl}/#organization`;
+  const logoObject = {
+    '@type': 'ImageObject',
+    url: toCanonicalAssetUrl(SITE_CONFIG.logo.src),
+    width: SITE_CONFIG.logo.width,
+    height: SITE_CONFIG.logo.height,
+  };
 
-    const orgId = `${SITE_CONFIG.siteUrl}/#organization`;
-    const logoObject = {
-      '@type': 'ImageObject',
-      url: toCanonicalAssetUrl(SITE_CONFIG.logo.src),
-      width: SITE_CONFIG.logo.width,
-      height: SITE_CONFIG.logo.height,
-    };
+  const resolvedBreadcrumbs: BreadcrumbSchemaItem[] =
+    breadcrumbs && breadcrumbs.length > 0
+      ? breadcrumbs
+      : [{ name: 'Home', path: '/' }];
 
-    const resolvedBreadcrumbs: BreadcrumbSchemaItem[] =
-      breadcrumbs && breadcrumbs.length > 0
-        ? breadcrumbs
-        : [{ name: 'Home', path: '/' }];
-
-    const graph: Record<string, unknown>[] = [
-      {
-        '@type': ['Organization', 'LocalBusiness', 'TravelAgency'],
-        '@id': orgId,
-        name: SITE_CONFIG.legalName,
-        alternateName: SITE_CONFIG.brandName,
-        url: SITE_CONFIG.siteUrl,
-        logo: logoObject,
-        image: heroImageUrl,
-        description: SITE_CONFIG.tagline,
-        telephone: SITE_CONFIG.phoneSchema,
-        email: SITE_CONFIG.email,
-        openingHours: SITE_CONFIG.openingHoursSchema,
-        datePublished: SITE_CONFIG.sitePublishedIso,
-        dateModified: SITE_CONFIG.siteUpdatedIso,
-        openingHoursSpecification: [
-          {
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': ['Organization', 'LocalBusiness', 'TravelAgency'],
+      '@id': orgId,
+      name: SITE_CONFIG.legalName,
+      alternateName: SITE_CONFIG.brandName,
+      url: SITE_CONFIG.siteUrl,
+      logo: logoObject,
+      image: heroImageUrl,
+      description: SITE_CONFIG.tagline,
+      telephone: SITE_CONFIG.phoneSchema,
+      email: SITE_CONFIG.email,
+      openingHours: SITE_CONFIG.openingHoursSchema,
+      datePublished: SITE_CONFIG.sitePublishedIso,
+      dateModified: SITE_CONFIG.siteUpdatedIso,
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '09:30',
+          closes: '20:00',
+        },
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE_CONFIG.addressParts.streetAddress,
+        addressLocality: SITE_CONFIG.addressParts.addressLocality,
+        addressRegion: SITE_CONFIG.addressParts.addressRegion,
+        postalCode: SITE_CONFIG.addressParts.postalCode,
+        addressCountry: SITE_CONFIG.addressParts.addressCountry,
+      },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: SITE_CONFIG.phoneSchema,
+          contactType: 'customer service',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Hindi'],
+          hoursAvailable: {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: [
               'Monday',
@@ -148,170 +177,185 @@ export function SeoHead({
             opens: '09:30',
             closes: '20:00',
           },
-        ],
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: SITE_CONFIG.addressParts.streetAddress,
-          addressLocality: SITE_CONFIG.addressParts.addressLocality,
-          addressRegion: SITE_CONFIG.addressParts.addressRegion,
-          postalCode: SITE_CONFIG.addressParts.postalCode,
-          addressCountry: SITE_CONFIG.addressParts.addressCountry,
         },
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            telephone: SITE_CONFIG.phoneSchema,
-            contactType: 'customer service',
-            areaServed: 'IN',
-            availableLanguage: ['English', 'Hindi'],
-            hoursAvailable: {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: [
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-                'Sunday',
-              ],
-              opens: '09:30',
-              closes: '20:00',
-            },
-          },
-        ],
-        founder: {
-          '@type': 'Person',
-          name: SITE_CONFIG.founder.name,
-          jobTitle: SITE_CONFIG.founder.title,
-          image: toCanonicalAssetUrl(SITE_CONFIG.founder.photo),
-        },
-        sameAs: [
-          SITE_CONFIG.socials.instagram,
-          SITE_CONFIG.socials.facebook,
-          SITE_CONFIG.socials.youtube,
-        ],
+      ],
+      founder: {
+        '@type': 'Person',
+        name: SITE_CONFIG.founder.name,
+        jobTitle: SITE_CONFIG.founder.title,
+        image: toCanonicalAssetUrl(SITE_CONFIG.founder.photo),
       },
-      {
+      sameAs: [
+        SITE_CONFIG.socials.instagram,
+        SITE_CONFIG.socials.facebook,
+        SITE_CONFIG.socials.youtube,
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'en-IN',
+      datePublished: article?.datePublished ?? datePublished,
+      dateModified: article?.dateModified ?? dateModified,
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${SITE_CONFIG.siteUrl}/#website`,
+        name: SITE_CONFIG.legalName,
+        url: SITE_CONFIG.siteUrl,
+      },
+      about: { '@id': orgId },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: speakableSelectors,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: resolvedBreadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: `${SITE_CONFIG.siteUrl}${normalizeCanonicalPath(crumb.path)}`,
+      })),
+    },
+  ];
+
+  if (product) {
+    graph.push({
+      '@type': 'Product',
+      name: product.name,
+      description: product.description,
+      image: toCanonicalAssetUrl(product.image),
+      brand: {
+        '@type': 'Brand',
+        name: SITE_CONFIG.legalName,
+      },
+      additionalProperty: {
+        '@type': 'PropertyValue',
+        name: 'Duration',
+        value: product.duration,
+      },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: 'https://schema.org/InStock',
+        url: canonicalUrl,
+        seller: { '@id': orgId },
+      },
+    });
+  }
+
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  if (article) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: article.headline,
+      description: article.description,
+      image: toCanonicalAssetUrl(article.image),
+      author: {
+        '@type': 'Person',
+        name: article.authorName,
+      },
+      publisher: {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: SITE_CONFIG.legalName,
+        logo: logoObject,
+      },
+      datePublished: article.datePublished,
+      dateModified: article.dateModified,
+      mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: title,
-        description,
-        inLanguage: 'en-IN',
-        datePublished: article?.datePublished ?? datePublished,
-        dateModified: article?.dateModified ?? dateModified,
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': `${SITE_CONFIG.siteUrl}/#website`,
-          name: SITE_CONFIG.legalName,
-          url: SITE_CONFIG.siteUrl,
-        },
-        about: { '@id': orgId },
-        speakable: {
-          '@type': 'SpeakableSpecification',
-          cssSelector: speakableSelectors,
-        },
       },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: resolvedBreadcrumbs.map((crumb, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: crumb.name,
-          item: `${SITE_CONFIG.siteUrl}${crumb.path === '/' ? '' : crumb.path}`,
-        })),
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: speakableSelectors,
       },
-    ];
+    });
+  }
 
-    if (product) {
-      graph.push({
-        '@type': 'Product',
-        name: product.name,
-        description: product.description,
-        image: toCanonicalAssetUrl(product.image),
-        brand: {
-          '@type': 'Brand',
-          name: SITE_CONFIG.legalName,
-        },
-        additionalProperty: {
-          '@type': 'PropertyValue',
-          name: 'Duration',
-          value: product.duration,
-        },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'INR',
-          price: product.price,
-          availability: 'https://schema.org/InStock',
-          url: canonicalUrl,
-          seller: { '@id': orgId },
-        },
-      });
-    }
+  if (howTo && howTo.steps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${canonicalUrl}#howto`,
+      name: howTo.name,
+      description: howTo.description,
+      ...(howTo.totalTime ? { totalTime: howTo.totalTime } : {}),
+      step: howTo.steps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.name,
+        text: s.text,
+        ...(s.url ? { url: `${canonicalUrl}${s.url}` } : {}),
+      })),
+    });
+  }
 
-    if (faqs && faqs.length > 0) {
-      graph.push({
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      });
-    }
+  return {
+    title,
+    description,
+    canonicalUrl,
+    ogType: article ? 'article' : 'website',
+    heroImageUrl,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    },
+  };
+}
 
-    if (article) {
-      graph.push({
-        '@type': 'Article',
-        '@id': `${canonicalUrl}#article`,
-        headline: article.headline,
-        description: article.description,
-        image: toCanonicalAssetUrl(article.image),
-        author: {
-          '@type': 'Person',
-          name: article.authorName,
-        },
-        publisher: {
-          '@type': 'Organization',
-          '@id': orgId,
-          name: SITE_CONFIG.legalName,
-          logo: logoObject,
-        },
-        datePublished: article.datePublished,
-        dateModified: article.dateModified,
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': `${canonicalUrl}#webpage`,
-        },
-        speakable: {
-          '@type': 'SpeakableSpecification',
-          cssSelector: speakableSelectors,
-        },
-      });
-    }
+export function SeoHead(props: SeoHeadProps) {
+  const { pathname } = useLocation();
+  const collector = useContext(SeoCollectorContext);
+  const seo = buildSeoData(props, pathname);
 
-    if (howTo && howTo.steps.length > 0) {
-      graph.push({
-        '@type': 'HowTo',
-        '@id': `${canonicalUrl}#howto`,
-        name: howTo.name,
-        description: howTo.description,
-        ...(howTo.totalTime ? { totalTime: howTo.totalTime } : {}),
-        step: howTo.steps.map((s, idx) => ({
-          '@type': 'HowToStep',
-          position: idx + 1,
-          name: s.name,
-          text: s.text,
-          ...(s.url ? { url: `${canonicalUrl}${s.url}` } : {}),
-        })),
-      });
+  // Collect metadata & full JSON-LD graph synchronously during SSG render
+  if (collector) {
+    collector(seo);
+  }
+
+  // Keep <head> synchronized during client-side SPA navigation
+  useEffect(() => {
+    document.title = seo.title;
+
+    setMetaTag('name', 'description', seo.description);
+    setMetaTag('property', 'og:title', seo.title);
+    setMetaTag('property', 'og:description', seo.description);
+    setMetaTag('property', 'og:url', seo.canonicalUrl);
+    setMetaTag('property', 'og:type', seo.ogType);
+    setMetaTag('property', 'og:image', seo.heroImageUrl);
+    setMetaTag('name', 'twitter:title', seo.title);
+    setMetaTag('name', 'twitter:description', seo.description);
+    setMetaTag('name', 'twitter:image', seo.heroImageUrl);
+
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
+    canonical.setAttribute('href', seo.canonicalUrl);
 
     const existingScript = document.getElementById('spintripp-jsonld');
     if (existingScript) {
@@ -320,25 +364,9 @@ export function SeoHead({
     const script = document.createElement('script');
     script.id = 'spintripp-jsonld';
     script.type = 'application/ld+json';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    });
+    script.text = JSON.stringify(seo.jsonLd);
     document.head.appendChild(script);
-  }, [
-    title,
-    description,
-    image,
-    pathname,
-    breadcrumbs,
-    product,
-    faqs,
-    article,
-    howTo,
-    datePublished,
-    dateModified,
-    speakableSelectors,
-  ]);
+  }, [seo]);
 
   return null;
 }

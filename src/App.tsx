@@ -34,9 +34,9 @@ function BlogRoute() {
   return <BlogArticlePage post={post} />;
 }
 
-export default function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <a
         href="#main-content"
@@ -51,7 +51,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/packages" element={<PackagesHubPage />} />
 
-            {/* Dedicated SEO-Targeted Package Routes (All 8 Packages) */}
+            {/* Dedicated SEO-Targeted Package Routes (Chardham + Pan-India Packages) */}
             {PACKAGES.map((pkg) => (
               <Route
                 key={pkg.slug}
@@ -79,6 +79,14 @@ export default function App() {
         <Footer />
         <WhatsAppFloat />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

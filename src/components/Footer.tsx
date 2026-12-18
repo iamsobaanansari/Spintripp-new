@@ -12,9 +12,12 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <Link
               to="/"
+              aria-label="SpinTripp Home"
+              title="SpinTripp Home"
               className="inline-block shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#580869] rounded-lg"
             >
               <BrandLogo size="md" />
+              <span className="sr-only">SpinTripp Home</span>
             </Link>
             <div className="sm:border-l sm:border-[#580869]/15 sm:pl-6 max-w-md">
               <p className="text-sm text-[#241529]/85 leading-relaxed">
